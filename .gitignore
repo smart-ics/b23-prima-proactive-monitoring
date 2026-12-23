@@ -30,3 +30,6 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Personal developer settings (git-ignored, not shared)
+.dev-config

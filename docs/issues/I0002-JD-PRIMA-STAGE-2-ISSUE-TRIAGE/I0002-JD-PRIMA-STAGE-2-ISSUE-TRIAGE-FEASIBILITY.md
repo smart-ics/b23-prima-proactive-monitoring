@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 2 — Issue Triage, Investigation & Verification-Gated Resolution
-Code: PRIMA-STAGE-2
+Code: I0002-JD
 Artifact: FEASIBILITY-ASSESSMENT
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -9,7 +9,7 @@ Status: READY-FOR-PLANNING
 
 # 1. Request Summary
 
-Assess the feasibility of `IS002-PRIMA-STAGE-2-ISSUE.md` (`ID: PRIMA-STAGE-2`, `Type: CHANGE-REQUEST`): implementing Stage 2 ("Issue Triage, Investigation & Verification-Gated Resolution") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to deliver the **Complete End-to-End Manual Issue Resolution Loop** milestone.
+Assess the feasibility of `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ISSUE.md` (`ID: I0002-JD`, `Type: CHANGE-REQUEST`): implementing Stage 2 ("Issue Triage, Investigation & Verification-Gated Resolution") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to deliver the **Complete End-to-End Manual Issue Resolution Loop** milestone.
 
 In scope for Stage 2:
 1. **Issue Detail Workbench (`S-02`, Use Case `A-3`):** Single-screen operational workbench (`/issues/:id`) featuring sticky header, context-sensitive Action Bar, Latest Telemetry Evidence inspection (metadata grid, financial variance strip with IDR formatting, dark monospace trace box with copy button), chronological collapsible occurrence timeline (`BR-PRIMA-009`), append-only investigation notes, 3-step Verification Gate status card (`BR-PRIMA-004`), remediation and verification history cards, dismissal card, ownership/timestamps card, and collapsible activity audit log (`S-02` Section 9).
@@ -27,11 +27,11 @@ Explicitly out of scope for Stage 2:
 - **Stage 5:** Pilot SIMRS Detector Suite (`BR-PRIMA-007`) and hospital on-premise production hardening.
 
 Referenced artifacts:
-- `ISSUE`: `docs/issues/IS002-PRIMA-STAGE-2-ISSUE.md`
+- `ISSUE`: `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ISSUE.md`
 - `DOMAIN`: `docs/PRIMA-DOMAIN.md`
 - `FEATURE` (pre-existing specifications): `docs/PRIMA-DEVELOPMENT-ROADMAP.md`, `docs/PRIMA-USE-CASE-DISCOVERY.md`, `docs/PRIMA-SCREEN-INVENTORY.md`, `docs/PRIMA-UI-UX-GUIDELINE.md`, `docs/PrIMA - Product Definition.md`
 - Pre-existing Technical Architecture: `docs/PRIMA-ARCHITECTURE.md`
-- Baseline Stage 1 Artifacts: `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`, `IS001-PRIMA-STAGE-1-FEASIBILITY-ASSESSMENT.md`, `IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- Baseline Stage 1 Artifacts: `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`, `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-FEASIBILITY.md`, `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ## Objective
 
@@ -377,11 +377,11 @@ All 6 gaps (`GAP-001`–`GAP-006`) and 8 open questions (`OQ-001`–`OQ-008`) ar
 # 11. References
 
 Referenced artifacts:
-- `ISSUE`: `docs/issues/IS002-PRIMA-STAGE-2-ISSUE.md`
+- `ISSUE`: `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ISSUE.md`
 - `DOMAIN`: `docs/PRIMA-DOMAIN.md`
 - `FEATURE` (pre-existing specifications): `docs/PRIMA-DEVELOPMENT-ROADMAP.md`, `docs/PRIMA-USE-CASE-DISCOVERY.md`, `docs/PRIMA-SCREEN-INVENTORY.md`, `docs/PRIMA-UI-UX-GUIDELINE.md`, `docs/PrIMA - Product Definition.md`
 - Pre-existing Technical Architecture: `docs/PRIMA-ARCHITECTURE.md`
-- Baseline Stage 1 Artifacts: `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`, `IS001-PRIMA-STAGE-1-FEASIBILITY-ASSESSMENT.md`, `IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- Baseline Stage 1 Artifacts: `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`, `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-FEASIBILITY.md`, `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 Referenced codebase locations:
 - `src/backend/PrIMA.Api/Domain/Issues/`
@@ -392,3 +392,4 @@ Referenced codebase locations:
 - `src/frontend/src/features/issues/`
 - `src/frontend/src/features/dashboard/components/ActiveIssueFeed.vue`
 - `src/frontend/src/app/router/index.ts`
+

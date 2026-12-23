@@ -2,7 +2,7 @@
 
 ## Metadata
 
-ID: PRIMA-STAGE-1
+ID: I0001-JD
 Type: CHANGE-REQUEST
 Status: OPEN
 Title: Implement PrIMA Stage 1 — Platform Foundation & Core Telemetry Ingestion

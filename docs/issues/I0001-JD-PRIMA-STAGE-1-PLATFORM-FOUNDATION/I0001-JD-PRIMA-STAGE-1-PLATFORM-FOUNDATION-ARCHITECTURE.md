@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 1 — Platform Foundation & Core Telemetry Ingestion Target Architecture
-Code: PRIMA-STAGE-1
+Code: I0001-JD
 Artifact: ARCHITECTURE
 Version: 1.0
 LastUpdated: 2026-11-20
@@ -8,9 +8,9 @@ LastUpdated: 2026-11-20
 
 # 1. Overview
 
-This architecture artifact defines the target technical realization for **PrIMA Stage 1: Platform Foundation & Core Telemetry Ingestion** (`Code: PRIMA-STAGE-1`, `Type: CHANGE-REQUEST`), delivering the **Walking Skeleton & Live Ingestion Pipeline** milestone defined in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` and `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`.
+This architecture artifact defines the target technical realization for **PrIMA Stage 1: Platform Foundation & Core Telemetry Ingestion** (`Code: I0001-JD`, `Type: CHANGE-REQUEST`), delivering the **Walking Skeleton & Live Ingestion Pipeline** milestone defined in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` and `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`.
 
-This architecture realizes the complete set of approved decisions recorded in `docs/issues/IS001-PRIMA-STAGE-1-FEASIBILITY-ASSESSMENT.md`, harmonizes with the base architecture principles in `docs/PRIMA-ARCHITECTURE.md`, and aligns with the design guidelines in `docs/PRIMA-UI-UX-GUIDELINE.md` and `docs/PRIMA-SCREEN-INVENTORY.md`.
+This architecture realizes the complete set of approved decisions recorded in `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-FEASIBILITY-ASSESSMENT.md`, harmonizes with the base architecture principles in `docs/PRIMA-ARCHITECTURE.md`, and aligns with the design guidelines in `docs/PRIMA-UI-UX-GUIDELINE.md` and `docs/PRIMA-SCREEN-INVENTORY.md`.
 
 ---
 
@@ -28,7 +28,7 @@ The business knowledge, operational flow, and domain orchestration realized by t
 ## Analysis Input
 
 This architecture strictly consumes and realizes the approved decisions from:
-- `docs/issues/IS001-PRIMA-STAGE-1-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`):
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`):
   - `GAP-001`: Greenfield project layout, .NET 8 TFM, DbUp bootstrap, Vite dev proxy, and zero-dependency Node simulator.
   - `GAP-002`: `POST /api/ingestion/telemetry` batch `findings[]` array payload and atomic transaction processing.
   - `GAP-003`: `001_InitialSchema.sql` structural fixes (`InspectionRunId`, nullable fields, `SeverityRank`, `OccurrenceCount`, `DismissedAtUtc`, `IsSuperseded`, `UQ_Detectors_Name`, and canonical enums).
@@ -765,3 +765,4 @@ The implementation of Stage 1 is architecturally complete when:
    - Sidebar reflects Stage 1 boundaries (`Dashboard` active; `Detectors` and `History` disabled with tooltips).
 5. **Simulator Verification:** Running `node src/tools/telemetry-simulator/simulate.mjs` successfully exercises `passed`, `new-finding`, `duplicate-finding`, `recurrence-resolved`, and `batch-findings`.
 6. **Automated Test Gate:** All tests in `src/backend/PrIMA.Api.Tests/` pass cleanly via `dotnet test`.
+

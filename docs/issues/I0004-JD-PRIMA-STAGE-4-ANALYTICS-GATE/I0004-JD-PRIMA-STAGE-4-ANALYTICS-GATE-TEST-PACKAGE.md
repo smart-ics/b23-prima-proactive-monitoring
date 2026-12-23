@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 4 — Historical Reliability Analytics, Reporting & v1.0 Quality Gate Test Package
-Code: PRIMA-STAGE-4
+Code: I0004-JD
 Artifact: TEST-PACKAGE
 Version: 1.0
 LastUpdated: 2026-11-22
@@ -858,3 +858,5 @@ Upon successful execution and validation of this test package:
 1. **Human Tester:** Executes the test suites defined in this package against the live running application, recording results, timestamps, and evidence via `TEST-EXECUTION` assisted by `ica-tester` (`ics-testing-assistance`).
 2. **Tester (`ica-tester`):** Grants `TEST PASSED` gate once all test cases achieve `PASS` (or all defects are resolved through formal bug issues).
 3. **SDLC Transition:** Following `TEST PASSED`, the feature marks the completion of the core development roadmaps (Stages 1 through 4: Feature-Complete PrIMA v1.0 Release Candidate) and unlocks **Stage 5: Pilot SIMRS Detector Suite, Hardening & Production Rollout** under the governance of the **Architect** (`ica-architect`).
+
+

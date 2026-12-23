@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 4 — Historical Reliability Analytics, Reporting & v1.0 Quality Gate
-Code: PRIMA-STAGE-4
+Code: I0004-JD
 Artifact: FEASIBILITY-ASSESSMENT
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -9,7 +9,7 @@ Status: READY-FOR-PLANNING
 
 # 1. Request Summary
 
-Assess the feasibility of `IS004-PRIMA-STAGE-4-ISSUE.md` (`ID: PRIMA-STAGE-4`, `Type: CHANGE-REQUEST`): implementing Stage 4 ("Historical Reliability Analytics, Reporting & v1.0 Quality Gate") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to deliver the **Feature-Complete PrIMA v1.0 Release Candidate** milestone.
+Assess the feasibility of `I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-ISSUE.md` (`ID: PRIMA-STAGE-4`, `Type: CHANGE-REQUEST`): implementing Stage 4 ("Historical Reliability Analytics, Reporting & v1.0 Quality Gate") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to deliver the **Feature-Complete PrIMA v1.0 Release Candidate** milestone.
 
 In scope for Stage 4:
 1. **Historical Reliability KPI Reporting (`S-07`, Use Case `H-1`):**
@@ -31,7 +31,7 @@ Explicitly out of scope for Stage 4:
 - **Stage 5:** Pilot SIMRS detector suite across real hospital modules (`BR-PRIMA-007`), on-premise production deployment hardening, hospital UAT, and hypercare rollout.
 
 Referenced artifacts:
-- `ISSUE`: `docs/issues/IS004-PRIMA-STAGE-4-ISSUE.md`
+- `ISSUE`: `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-ISSUE.md`
 - `ROADMAP`: `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (Stage 4, lines 176–212)
 - `DOMAIN`: `docs/PRIMA-DOMAIN.md` (All 10 Business Rules `BR-PRIMA-001` through `BR-PRIMA-010`)
 - `USE-CASES`: `docs/PRIMA-USE-CASE-DISCOVERY.md` (`H-1`, `H-2`)
@@ -212,3 +212,5 @@ Status: READY-FOR-PLANNING
 ```
 
 The feasibility assessment is fully resolved and complete. All architectural and business questions are closed; downstream architecture and planning can proceed without inventing decisions.
+
+

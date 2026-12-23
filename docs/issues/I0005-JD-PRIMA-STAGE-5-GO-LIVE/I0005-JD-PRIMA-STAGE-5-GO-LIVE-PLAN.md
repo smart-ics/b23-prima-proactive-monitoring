@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 5 — Detector Handshake Protocol, Pilot SIMRS Detector Suite & Hospital Production Rollout Implementation Plan
-Code: PRIMA-STAGE-5
+Code: I0005-JD
 Artifact: IMPLEMENTATION-PLAN
 Version: 1.0
 LastUpdated: 2026-11-22
@@ -15,13 +15,13 @@ Implement Stage 5 ("Detector Handshake Protocol, Pilot SIMRS Detector Suite & Ho
 Planning Mode: FEATURE-PLANNING
 
 Referenced artifacts:
-- ISSUE: `docs/issues/IS005-PRIMA-STAGE-5-ISSUE.md`
+- ISSUE: `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-ISSUE.md`
 - FEATURE: `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (Stage 5, lines 215–264; Guardrails #4 & #6, lines 326–332), `docs/PrIMA - Product Definition.md` (§3, §7.7, §9, §10), `docs/PRIMA-USE-CASE-DISCOVERY.md` (`D-2`, `E-1`–`E-7`, Handshake Enrollment), `docs/PRIMA-SCREEN-INVENTORY.md` (`S-03`, `S-04`, `S-05`), `docs/PRIMA-UI-UX-GUIDELINE.md`
-- ARCHITECTURE: `docs/issues/IS005-PRIMA-STAGE-5-ARCHITECTURE.md` (and baseline `docs/PRIMA-ARCHITECTURE.md`)
-- FEASIBILITY-ASSESSMENT: `docs/issues/IS005-PRIMA-STAGE-5-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`)
+- ARCHITECTURE: `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-ARCHITECTURE.md` (and baseline `docs/PRIMA-ARCHITECTURE.md`)
+- FEASIBILITY-ASSESSMENT: `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`)
 
 Architecture Applicability: ARCHITECTURE-REQUIRED  
-The target architecture artifact `docs/issues/IS005-PRIMA-STAGE-5-ARCHITECTURE.md` authoritatively defines the technical realization, database schema extensions and `simrs` sandbox tables (`DEC-001`, `DEC-006`), backend enrollment token and handshake endpoints (`DEC-001`, `DEC-002`), dual-mode per-detector hashed API key authentication and cadence drift detection (`DEC-001`, `DEC-003`), frontend Quick Enroll modal, pending tokens strip, and canonical scope alignment (`DEC-004`), standardized .NET 8 Reference Detector SDK and runner template (`DEC-005`, `DEC-006`), deterministic business rules and evidence mappings for all 6 pilot SIMRS detectors (`DEC-007`), programmatic non-intrusive safety guardrails (`DEC-008`), and on-premise production packaging, retention pruning, and operational runbooks (`DEC-009`).
+The target architecture artifact `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-ARCHITECTURE.md` authoritatively defines the technical realization, database schema extensions and `simrs` sandbox tables (`DEC-001`, `DEC-006`), backend enrollment token and handshake endpoints (`DEC-001`, `DEC-002`), dual-mode per-detector hashed API key authentication and cadence drift detection (`DEC-001`, `DEC-003`), frontend Quick Enroll modal, pending tokens strip, and canonical scope alignment (`DEC-004`), standardized .NET 8 Reference Detector SDK and runner template (`DEC-005`, `DEC-006`), deterministic business rules and evidence mappings for all 6 pilot SIMRS detectors (`DEC-007`), programmatic non-intrusive safety guardrails (`DEC-008`), and on-premise production packaging, retention pruning, and operational runbooks (`DEC-009`).
 
 ---
 
@@ -177,7 +177,7 @@ Notes:
   - `src/backend/PrIMA.Api/Migrations/Scripts/005_Stage5HandshakeAndSimrsSandbox.sql`
   - `src/backend/PrIMA.Api.Tests/Integration/Stage5DatabaseMigrationTests.cs`
   - `src/backend/PrIMA.Api.Tests/Fixtures/PrIMAApiFactory.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -228,7 +228,7 @@ Notes:
   - `src/backend/PrIMA.Api/Features/Detectors/Enrollment/EnrollmentEndpoints.cs`
   - `src/backend/PrIMA.Api/Program.cs`
   - `src/backend/PrIMA.Api.Tests/Integration/EnrollmentTokenEndpointsTests.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -289,7 +289,7 @@ Notes:
   - `src/backend/PrIMA.Api/Features/Detectors/Enrollment/EnrollmentEndpoints.cs`
   - `src/backend/PrIMA.Api/Program.cs`
   - `src/backend/PrIMA.Api.Tests/Integration/DetectorHandshakeEndpointsTests.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -343,7 +343,7 @@ Notes:
   - `src/backend/PrIMA.Api/Features/Ingestion/IngestTelemetryResponse.cs`
   - `src/backend/PrIMA.Api.Tests/Fixtures/PrIMAApiFactory.cs`
   - `src/backend/PrIMA.Api.Tests/Integration/Stage5ApiKeyAndCadenceDriftTests.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -391,7 +391,7 @@ Notes:
   - `src/backend/PrIMA.Api/Program.cs`
   - `src/backend/PrIMA.Api/BackgroundServices/MonitoringSupervisorWorker.cs`
   - `src/backend/PrIMA.Api.Tests/Integration/DatabaseHealthAndRetentionTests.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -438,7 +438,7 @@ Notes:
   - `src/backend/PrIMA.Api/swagger.json`
   - `src/frontend/scripts/generate-api.js`
   - `src/frontend/src/shared/types/api.generated.ts`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -493,7 +493,7 @@ Notes:
   - `src/frontend/src/features/detectors/api/useDetectorQueries.ts`
   - `src/frontend/src/features/detectors/components/EnrollmentTokenModal.vue`
   - `src/frontend/src/features/detectors/components/index.ts`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -539,7 +539,7 @@ Notes:
   - `src/frontend/src/features/detectors/components/DetectorTable.vue`
   - `src/frontend/src/features/detectors/components/DetectorCard.vue`
   - `src/frontend/src/features/detectors/views/DetectorListView.vue`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -585,7 +585,7 @@ Notes:
   - `src/frontend/src/features/detectors/schemas/detectorForm.schema.ts`
   - `src/frontend/src/features/detectors/views/DetectorDetailView.vue`
   - `src/frontend/src/features/detectors/views/DetectorFormView.vue`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -669,7 +669,7 @@ Notes:
   - `src/backend/PrIMA.Api.Tests/PrIMA.Api.Tests.csproj`
   - `src/backend/PrIMA.Api.Tests/Integration/Stage5DetectorSdkCoreTests.cs`
   - `nuget.config`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -739,7 +739,7 @@ Notes:
   - `src/backend/PrIMA.Detectors/Program.cs`
   - `src/tools/detector-runner-template/README.md`
   - `src/backend/PrIMA.Api.Tests/Integration/Stage5BootstrapAndRunnerTests.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -798,7 +798,7 @@ Notes:
     - `src/backend/PrIMA.Detectors/Services/DetectorRunner.cs`
     - `src/backend/PrIMA.Detectors/Services/DetectorWebhookEndpoints.cs`
     - `src/backend/PrIMA.Api.Tests/Integration/SimrsNonInterferenceSafetyTests.cs`
-    - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+    - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -870,7 +870,7 @@ Notes:
   - `src/backend/PrIMA.Detectors/Program.cs`
   - `src/backend/PrIMA.Detectors/appsettings.json`
   - `src/backend/PrIMA.Api.Tests/Integration/PilotSimrsFinancialProbesTests.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -937,7 +937,7 @@ Notes:
   - `src/backend/PrIMA.Detectors/Probes/PrintQueueSpoolerDetector.cs`
   - `src/backend/PrIMA.Detectors/Services/DetectorSdkExtensions.cs`
   - `src/backend/PrIMA.Api.Tests/Integration/PilotSimrsSyncAndInfraProbesTests.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -994,7 +994,7 @@ Notes:
   - `deploy/sql/provision-simrs-readonly-login.sql`
   - `deploy/sql/maintenance-retention-pruning.sql`
   - `deploy/README.md`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -1044,7 +1044,7 @@ Notes:
 - Changed Files:
   - `docs/operations/PRIMA-EDP-REMEDIATION-SOP.md`
   - `docs/operations/PRIMA-UAT-AND-HYPERCARE-PLAYBOOK.md`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
@@ -1095,10 +1095,12 @@ Notes:
   - Executed frontend production bundle build: `npm run build` (`vue-tsc -b && vite build`) -> succeeded with 0 errors.
 - Changed Files:
   - `src/backend/PrIMA.Api.Tests/Integration/Stage5FullStackQualityGateSmokeTests.cs`
-  - `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`
+  - `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`
 
 ---
 
 # 6. Change Log
 
 - 2026-11-22: Initial creation of Stage 5 Implementation Plan covering DbUp 005 migration and SIMRS sandbox fixtures, backend enrollment and handshake minimal APIs, per-detector hashed key validation, cadence drift supervision, frontend Quick Enroll modal, pending tokens strip, and canonical scope alignment, standardized .NET 8 Reference Detector SDK, 6 pilot SIMRS detectors, programmatic non-intrusive safety guardrails, on-premise deployment bundle, deep health checks, automated 90-day retention pruning, and hospital EDP operational runbooks. Plan structure released for execution (`Execution Approval: APPROVED`).
+
+

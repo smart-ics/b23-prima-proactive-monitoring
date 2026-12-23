@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 4 — Historical Reliability Analytics, Reporting & v1.0 Quality Gate Target Architecture
-Code: PRIMA-STAGE-4
+Code: I0004-JD
 Artifact: ARCHITECTURE
 Version: 1.0
 LastUpdated: 2026-11-22
@@ -8,11 +8,11 @@ LastUpdated: 2026-11-22
 
 # 1. Overview
 
-This architecture artifact defines the target technical realization for **PrIMA Stage 4: Historical Reliability Analytics, Reporting & v1.0 Quality Gate** (`Code: PRIMA-STAGE-4`, `Type: CHANGE-REQUEST`), delivering the **Feature-Complete PrIMA v1.0 Release Candidate** milestone specified in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` and `docs/issues/IS004-PRIMA-STAGE-4-ISSUE.md`.
+This architecture artifact defines the target technical realization for **PrIMA Stage 4: Historical Reliability Analytics, Reporting & v1.0 Quality Gate** (`Code: I0004-JD`, `Type: CHANGE-REQUEST`), delivering the **Feature-Complete PrIMA v1.0 Release Candidate** milestone specified in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-ISSUE.md`.
 
 Stage 4 completes the functional scope of PrIMA by providing retrospective period-close reliability reporting, historical issue ledger auditing (`S-07`), cross-screen operational deep navigation (`S-01` -> `S-07` and `S-07` -> `S-02`), database indexing optimization for high-volume telemetry, and a consolidated full-stack automated quality gate enforcing every domain invariant (`BR-PRIMA-001` through `BR-PRIMA-010`) and frontend engineering standard prior to hospital pilot rollout (Stage 5).
 
-This architecture realizes the complete set of approved decisions recorded in `docs/issues/IS004-PRIMA-STAGE-4-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`), preserves the foundational architecture established in `docs/PRIMA-ARCHITECTURE.md`, and complies strictly with `docs/PRIMA-UI-UX-GUIDELINE.md` and `docs/PRIMA-SCREEN-INVENTORY.md`.
+This architecture realizes the complete set of approved decisions recorded in `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`), preserves the foundational architecture established in `docs/PRIMA-ARCHITECTURE.md`, and complies strictly with `docs/PRIMA-UI-UX-GUIDELINE.md` and `docs/PRIMA-SCREEN-INVENTORY.md`.
 
 ---
 
@@ -42,7 +42,7 @@ The business knowledge, operational workflows, and domain orchestration realized
 
 ## Analysis Input
 
-This architecture consumes and realizes the approved decisions from `docs/issues/IS004-PRIMA-STAGE-4-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`):
+This architecture consumes and realizes the approved decisions from `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`):
 
 - `GAP-001` & `DEC-001`, `DEC-002`: Backend vertical slice `Features/History/GetReliabilityKpi` computing the 6 KPI metrics (`Total Issues`, `Resolution Rate %`, `Avg. Time to Acknowledge`, `Avg. Time to Resolve`, `Detector Pass Rate %`, `Reopened Issues`) and Scope/Severity breakdown counts.
 - `GAP-002` & `DEC-003`, `DEC-004`, `DEC-007`: Backend vertical slice `Features/History/GetHistoricalIssues` with status-aware lifecycle date filtering, clamped query limits (`default: 500`, `max: 1000`), and ISO boundary parameters.
@@ -90,7 +90,7 @@ This architecture consumes and realizes the approved decisions from `docs/issues
 
 ## 4.1 Realization of Approved Feasibility Decisions
 
-The 8 gap-closure decisions approved in `IS004-PRIMA-STAGE-4-FEASIBILITY-ASSESSMENT.md` are realized as follows:
+The 8 gap-closure decisions approved in `I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-FEASIBILITY.md` are realized as follows:
 
 | Decision ID | Target GAP / OQ | Target Technical Architecture Realization |
 |---|---|---|
@@ -636,3 +636,5 @@ The implementation of Stage 4 is architecturally complete when:
 5. **Quality Gate Verification:**
    - `DomainBusinessRulesQualityGateTests.cs` passes with zero skipped tests, asserting compliance across `BR-PRIMA-001` through `BR-PRIMA-010`.
    - Frontend compliance audit passes with zero forbidden anti-patterns and zero cross-slice imports.
+
+

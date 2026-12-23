@@ -2,7 +2,7 @@
 
 ## Metadata
 
-ID: PRIMA-STAGE-2
+ID: I0002-JD
 Type: CHANGE-REQUEST
 Status: OPEN
 Title: Implement PrIMA Stage 2 — Issue Triage, Investigation & Verification-Gated Resolution
@@ -45,10 +45,11 @@ From a business and operational perspective, completing Stage 2 delivers the "Co
 - `docs/PRIMA-SCREEN-INVENTORY.md` — Screen `S-02` (Issue Detail Workbench) and Modals `M-01` (Dismiss Issue), `M-02` (Record Remediation), `M-03` (Manual Verification)
 - `docs/PRIMA-UI-UX-GUIDELINE.md` — Section 4 (`S-02` Component Hierarchy & Layout), Section 5 (Modals `M-01`–`M-03`), Section 7 (Interactive State Machine & Action Bar Rules)
 - `docs/PRIMA-ARCHITECTURE.md` — Core issue aggregate design, API contracts, and CQRS patterns
-- `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md` & `IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md` — Completed Stage 1 baseline artifacts and implementation commit `b2b3126`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md` & `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md` — Completed Stage 1 baseline artifacts and implementation commit `b2b3126`
 
 ## Notes
 
 - **Scope Boundary:** This ISSUE covers Stage 2 deliverables only. Automated detector portfolio management (`S-03`–`S-06`), autonomous supervisor worker / background silence & escalation (`BR-PRIMA-003`, `BR-PRIMA-005`, `BR-PRIMA-010`), and webhook-driven automated re-verification (`D-2`) belong to Stage 3. Retrospective reporting (`S-07`) belongs to Stage 4. Real SIMRS detector integration belongs to Stage 5.
 - **Specification Alignment:** As noted in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` §4 item 1, Stage 2 incorporates `003_IssueActivityLogs.sql` to support the Section 9 activity log requirement on `S-02`.
 - **Intake Boundary:** In accordance with `ics-issue-creation` and SDLC role separation, this ISSUE artifact documents the formal change request and desired business outcomes without prescribing architecture solutions, implementation steps, or test plans.
+

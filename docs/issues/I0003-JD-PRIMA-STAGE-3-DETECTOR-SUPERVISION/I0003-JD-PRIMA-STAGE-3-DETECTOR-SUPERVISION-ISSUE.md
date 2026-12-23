@@ -2,7 +2,7 @@
 
 ## Metadata
 
-ID: PRIMA-STAGE-3
+ID: I0003-JD
 Type: CHANGE-REQUEST
 Status: OPEN
 Title: Implement PrIMA Stage 3 — Detector Portfolio, Automated Supervision & Webhook Verification
@@ -46,9 +46,10 @@ From a business and operational perspective, completing Stage 3 delivers the "Au
 - `docs/PRIMA-SCREEN-INVENTORY.md` — Screens `S-03` (Detector List), `S-04` (Detector Detail), `S-05` (Detector Form), and `S-06` (Inspection Run Log)
 - `docs/PRIMA-UI-UX-GUIDELINE.md` — Section 4 (Component hierarchies for `S-03`–`S-06`), Section 6 (Navigation bar alert indicators), and Section 7 (Interactive state machine upgrades for `S-01` and `S-02`)
 - `docs/PRIMA-ARCHITECTURE.md` — Detector aggregate model, background supervision architecture, and webhook integration patterns
-- `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md` & `docs/issues/IS002-PRIMA-STAGE-2-ISSUE.md` — Completed Stage 1 and Stage 2 baseline issue artifacts
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md` & `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ISSUE.md` — Completed Stage 1 and Stage 2 baseline issue artifacts
 
 ## Notes
 
 - **Scope Boundary:** This ISSUE covers Stage 3 deliverables only. Retrospective historical analytics, period-close KPI reporting (`S-07`), and the v1.0 quality gate belong to Stage 4. Real SIMRS pilot detectors and hospital on-premise rollout belong to Stage 5.
 - **Intake Boundary:** In accordance with `ics-issue-creation` and SDLC role separation, this ISSUE artifact documents the formal change request and desired business outcomes without prescribing architecture solutions, implementation details, planning, or testing strategy.
+

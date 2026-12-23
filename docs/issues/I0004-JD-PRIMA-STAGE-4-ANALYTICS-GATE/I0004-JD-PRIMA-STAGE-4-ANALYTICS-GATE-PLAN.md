@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 4 — Historical Reliability Analytics, Reporting & v1.0 Quality Gate Implementation Plan
-Code: PRIMA-STAGE-4
+Code: I0004-JD
 Artifact: IMPLEMENTATION-PLAN
 Version: 1.0
 LastUpdated: 2026-11-22
@@ -15,13 +15,13 @@ Implement Stage 4 ("Historical Reliability Analytics, Reporting & v1.0 Quality G
 Planning Mode: FEATURE-PLANNING
 
 Referenced artifacts:
-- ISSUE: `docs/issues/IS004-PRIMA-STAGE-4-ISSUE.md`
+- ISSUE: `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-ISSUE.md`
 - FEATURE: `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (Stage 4, lines 176–212), `docs/PRIMA-USE-CASE-DISCOVERY.md` (`H-1`, `H-2`), `docs/PRIMA-SCREEN-INVENTORY.md` (`S-07`, `S-01`, `S-02`), `docs/PRIMA-UI-UX-GUIDELINE.md`
-- ARCHITECTURE: `docs/issues/IS004-PRIMA-STAGE-4-ARCHITECTURE.md` (and baseline `docs/PRIMA-ARCHITECTURE.md`)
-- FEASIBILITY-ASSESSMENT: `docs/issues/IS004-PRIMA-STAGE-4-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`)
+- ARCHITECTURE: `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-ARCHITECTURE.md` (and baseline `docs/PRIMA-ARCHITECTURE.md`)
+- FEASIBILITY-ASSESSMENT: `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`)
 
 Architecture Applicability: ARCHITECTURE-REQUIRED  
-The target architecture artifact `docs/issues/IS004-PRIMA-STAGE-4-ARCHITECTURE.md` authoritatively defines the technical realization, CQRS Read Model aggregation and filtering logic (`DEC-001`, `DEC-002`, `DEC-004`, `DEC-007`), SQL Server covering and filtered indexes (`DEC-006`), frontend `S-07` reporting view and pure CSS proportion breakdown architecture (`DEC-003`, `DEC-007`), cross-feature deep navigation contracts (`DEC-005`), and full-stack v1.0 quality gate verification suites (`DEC-008`).
+The target architecture artifact `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-ARCHITECTURE.md` authoritatively defines the technical realization, CQRS Read Model aggregation and filtering logic (`DEC-001`, `DEC-002`, `DEC-004`, `DEC-007`), SQL Server covering and filtered indexes (`DEC-006`), frontend `S-07` reporting view and pure CSS proportion breakdown architecture (`DEC-003`, `DEC-007`), cross-feature deep navigation contracts (`DEC-005`), and full-stack v1.0 quality gate verification suites (`DEC-008`).
 
 ---
 
@@ -131,7 +131,7 @@ Completion Criteria:
 
 Notes:
 - **Changed Files**: `src/backend/PrIMA.Api/Migrations/Scripts/004_HistoryAndAnalyticsIndexes.sql` (created; automatically included as embedded resource via `PrIMA.Api.csproj` wildcard `Migrations\Scripts\*.sql`).
-- **Implementation Notes**: Implemented all 6 idempotent index definitions with `IF NOT EXISTS` guards (`IX_InspectionRuns_ExecutionTimestampUtc`, `IX_Issues_CreatedAtUtc`, `IX_Issues_ResolvedAtUtc`, `IX_Issues_AcknowledgedAtUtc`, `IX_Issues_ReopenedAtUtc`, `IX_Issues_DismissedAtUtc`) matching `IS004-PRIMA-STAGE-4-ARCHITECTURE.md` §8.1. Executed via `MigrationRunner.Run` during backend startup (`AuthEndpointsTests` / `PrIMAApiFactory`), verified index metadata in `dbo.SchemaVersions` and `sys.indexes`, verified idempotent re-execution via `sqlcmd`, and passed all 295 backend tests (`PrIMA.Api.Tests`).
+- **Implementation Notes**: Implemented all 6 idempotent index definitions with `IF NOT EXISTS` guards (`IX_InspectionRuns_ExecutionTimestampUtc`, `IX_Issues_CreatedAtUtc`, `IX_Issues_ResolvedAtUtc`, `IX_Issues_AcknowledgedAtUtc`, `IX_Issues_ReopenedAtUtc`, `IX_Issues_DismissedAtUtc`) matching `I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-ARCHITECTURE.md` §8.1. Executed via `MigrationRunner.Run` during backend startup (`AuthEndpointsTests` / `PrIMAApiFactory`), verified index metadata in `dbo.SchemaVersions` and `sys.indexes`, verified idempotent re-execution via `sqlcmd`, and passed all 295 backend tests (`PrIMA.Api.Tests`).
 
 ---
 
@@ -254,8 +254,8 @@ Completion Criteria:
 5. Project compiles cleanly via `dotnet build` and `npm run build`.
 
 Notes:
-- **Changed Files**: `src/backend/PrIMA.Api.Tests/Integration/SwaggerDocumentTests.cs`, `src/backend/PrIMA.Api/swagger.json`, `src/frontend/scripts/generate-api.js`, `src/frontend/src/shared/types/api.generated.ts`, and `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`.
-- **Implementation Notes**: Updated `SwaggerDocumentTests.cs` to assert Stage 4 endpoints (`/api/history/reliability-kpi`, `/api/history/issues`) and schemas (`ReliabilityKpiResponse`, `BreakdownItemDto`, `HistoricalIssuesResponse`, `HistoricalIssueItemDto`), and added `IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md` to `FindRepoRoot()`. Executed `dotnet test src/backend/PrIMA.Api.Tests/PrIMA.Api.Tests.csproj --filter FullyQualifiedName~SwaggerDocumentTests` (1/1 passed in 834 ms), refreshing `src/backend/PrIMA.Api/swagger.json`. Added convenience type aliases (`ReliabilityKpiResponse`, `BreakdownItemDto`, `HistoricalIssuesResponse`, `HistoricalIssueItemDto`) to `src/frontend/scripts/generate-api.js` and ran `npm --prefix src/frontend run generate:api` (`openapi-typescript 7.13.0`), regenerating `src/frontend/src/shared/types/api.generated.ts` cleanly without manual edits. Verified `dotnet build src/backend/PrIMA.Api/PrIMA.Api.csproj` (0 warnings, 0 errors) and `npm --prefix src/frontend run build` (`vue-tsc -b && vite build`, exit code 0 in 7.70s).
+- **Changed Files**: `src/backend/PrIMA.Api.Tests/Integration/SwaggerDocumentTests.cs`, `src/backend/PrIMA.Api/swagger.json`, `src/frontend/scripts/generate-api.js`, `src/frontend/src/shared/types/api.generated.ts`, and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`.
+- **Implementation Notes**: Updated `SwaggerDocumentTests.cs` to assert Stage 4 endpoints (`/api/history/reliability-kpi`, `/api/history/issues`) and schemas (`ReliabilityKpiResponse`, `BreakdownItemDto`, `HistoricalIssuesResponse`, `HistoricalIssueItemDto`), and added `I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md` to `FindRepoRoot()`. Executed `dotnet test src/backend/PrIMA.Api.Tests/PrIMA.Api.Tests.csproj --filter FullyQualifiedName~SwaggerDocumentTests` (1/1 passed in 834 ms), refreshing `src/backend/PrIMA.Api/swagger.json`. Added convenience type aliases (`ReliabilityKpiResponse`, `BreakdownItemDto`, `HistoricalIssuesResponse`, `HistoricalIssueItemDto`) to `src/frontend/scripts/generate-api.js` and ran `npm --prefix src/frontend run generate:api` (`openapi-typescript 7.13.0`), regenerating `src/frontend/src/shared/types/api.generated.ts` cleanly without manual edits. Verified `dotnet build src/backend/PrIMA.Api/PrIMA.Api.csproj` (0 warnings, 0 errors) and `npm --prefix src/frontend run build` (`vue-tsc -b && vite build`, exit code 0 in 7.70s).
 
 ---
 
@@ -296,7 +296,7 @@ Notes: Implemented `DatePreset`, `UtcDateRange`, and `getWibDateRange` in `src/f
 Changed files:
 - `src/frontend/src/shared/utils/dateUtils.ts`
 - `src/frontend/src/shared/utils/dateUtils.test.mjs`
-- `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`
 
 ---
 
@@ -340,7 +340,7 @@ Completion Criteria:
 3. Project compiles cleanly via `npm run build`.
 
 Notes:
-- **Changed Files**: `src/frontend/src/features/history/types/history.types.ts`, `src/frontend/src/features/history/api/history.keys.ts`, `src/frontend/src/features/history/api/useHistoryQueries.ts`, and `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`.
+- **Changed Files**: `src/frontend/src/features/history/types/history.types.ts`, `src/frontend/src/features/history/api/history.keys.ts`, `src/frontend/src/features/history/api/useHistoryQueries.ts`, and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`.
 - **Implementation Notes**: Created the isolated `src/frontend/src/features/history/` foundation with zero cross-slice imports (importing strictly from `@/shared/...` and relative slice modules). Implemented `HistoryFilterState` and helper `createDefaultHistoryFilterState` (`DEFAULT_HISTORY_LIMIT = 500`, `MAX_HISTORY_LIMIT = 1000`) in `types/history.types.ts` reusing `DatePreset` from `@/shared/utils/dateUtils` and generated DTO types from `@/shared/types/api.generated`. Implemented JSON-deterministic TanStack Query key factory `historyKeys` (`all`, `kpis`, `kpi(fromUtc, toUtc)`, `issuesList`, `issues(filters)`) in `api/history.keys.ts` with safe `Date` boundary serialization for `customRange`. Implemented `useReliabilityKpiQuery` (`/api/history/reliability-kpi`, `staleTime: 30_000`, `placeholderData: keepPreviousData`, conditional `enabled` via `isValidUtcDateRange`) and `useHistoricalIssuesQuery` (`/api/history/issues`, 300ms debounced `search` with `onScopeDispose` cleanup, active filter serialization omitting `'All'`/`null`/empty values, `staleTime: 30_000`, `placeholderData: keepPreviousData`, conditional `enabled`) using typed Axios client `http` in `api/useHistoryQueries.ts`. Verified cleanly via `npx vue-tsc -b --noEmit` (exit code 0), `npm run build` (`vue-tsc -b && vite build`, exit code 0 in 7.20s), `node --test src/frontend/src/shared/utils/dateUtils.test.mjs` (7/7 passed), and runtime composable/query-key verification assertions against TanStack `QueryClient` and mocked Axios adapter.
 
 ---
@@ -381,7 +381,7 @@ Completion Criteria:
 4. Project compiles cleanly via `npm run build`.
 
 Notes:
-- **Changed Files**: `src/frontend/src/features/history/components/DateRangePresetBar.vue`, `src/frontend/src/features/history/components/ReliabilityKpiGrid.vue`, `src/frontend/src/features/history/components/ScopeSeverityBreakdown.vue`, and `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`.
+- **Changed Files**: `src/frontend/src/features/history/components/DateRangePresetBar.vue`, `src/frontend/src/features/history/components/ReliabilityKpiGrid.vue`, `src/frontend/src/features/history/components/ScopeSeverityBreakdown.vue`, and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`.
 - **Implementation Notes**: Implemented the 3 S-07 presentation components under `src/frontend/src/features/history/components/` with zero cross-slice imports, zero external charting libraries, zero native `alert`/`confirm`, and zero `paginator`. `DateRangePresetBar.vue` renders the 5 operational presets (`Today`, `This Week`, `This Month`, `Last Month`, `Custom`) with an inline PrimeVue `DatePicker` (`selectionMode="range"`, `dateFormat="dd M yy"`, `:manualInput="false"`) when `Custom` is active and emits `update:preset`, `update:customRange`, and `change`. `ReliabilityKpiGrid.vue` renders the 6 KPI tiles (`Total Issues`, `Resolution Rate` green `>= 90%` / amber otherwise, `Avg. Time to Ack` `X.X h` / `—`, `Avg. Time to Resolve` `X.X h` / `—`, `Detector Pass Rate` green `>= 98%` / rose otherwise, and `Reopened Issues` with `Recurred` badge when `> 0`) using `font-mono tabular-nums`, `v-tooltip.bottom` descriptions, and PrimeVue `Skeleton` loading states. `ScopeSeverityBreakdown.vue` renders a 2-column layout (Scope left, Severity right) with pure CSS Tailwind horizontal proportion bars (`DataIntegrity` `bg-indigo-500`, `ProcessIntegrity` `bg-purple-500`, `DataSync` `bg-cyan-500`, `Infrastructure` `bg-emerald-500`; `Critical` `bg-rose-600`, `High` `bg-orange-500`, `Medium` `bg-amber-500`, `Low` `bg-blue-500`), `font-mono tabular-nums` counts/percentages, and PrimeVue `Skeleton` loading states. Verified cleanly via `npx vue-tsc -b --noEmit` (exit code 0) and `npm run build` (`vue-tsc -b && vite build`, exit code 0 in 6.91s) in `src/frontend`.
 
 ---
@@ -418,7 +418,7 @@ Completion Criteria:
 4. Project compiles cleanly via `npm run build`.
 
 Notes:
-- **Changed Files**: `src/frontend/src/features/history/api/history.keys.ts`, `src/frontend/src/features/history/api/useHistoryQueries.ts`, `src/frontend/src/features/history/components/HistoryIssueFilters.vue`, `src/frontend/src/features/history/components/HistoryIssueTable.vue`, `src/frontend/src/features/history/views/HistoryView.vue`, and `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`.
+- **Changed Files**: `src/frontend/src/features/history/api/history.keys.ts`, `src/frontend/src/features/history/api/useHistoryQueries.ts`, `src/frontend/src/features/history/components/HistoryIssueFilters.vue`, `src/frontend/src/features/history/components/HistoryIssueTable.vue`, `src/frontend/src/features/history/views/HistoryView.vue`, and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`.
 - **Implementation Notes**: Added `historyKeys.detectors()` and `useHistoryDetectorsQuery()` (`/detectors` via `@/shared/api/http` and `DetectorListItemDto`) so `S-07` populates the Detector filter dropdown with zero cross-slice imports. Implemented `HistoryIssueFilters.vue` with status filter pills (`All`, `Resolved`, `Dismissed`, `Reopened`, `Open`, `Acknowledged`, `Investigating`), Scope/Detector/Severity dropdowns, search input with instant clear button, and Reset Filters button. Implemented `HistoryIssueTable.vue` using PrimeVue `DataTable` with virtualized scrolling (`scrollable`, `scrollHeight="580px"`, `:virtualScrollerOptions="{ itemSize: 64 }"`, zero `paginator`), all 8 required columns (including WIB Created/Lifecycle dates and `DEC-002` MTTR duration), row/action click navigation to `/issues/:id?from=history` (`DEC-005`), clamped-limit notice (`DEC-007`), and empty state with reset action. Implemented `HistoryView.vue` (`S-07`) reading and syncing `preset` and `status` URL query parameters, coordinating all 5 child components, displaying the read-only header ("Historical Reliability & Reports", WIB period subtitle, manual Refresh button), and error banner. Verified zero forbidden imports/anti-patterns via `rg`, `npx vue-tsc -b --noEmit` (exit code 0), and `npm run build` (`vue-tsc -b && vite build`, exit code 0 in 7.61s) in `src/frontend`.
 
 ---
@@ -451,7 +451,7 @@ Completion Criteria:
 4. Project compiles cleanly via `npm run build`.
 
 Notes:
-- **Changed Files**: `src/frontend/src/app/router/index.ts`, `src/frontend/src/app/layouts/AppLayout.vue`, and `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`.
+- **Changed Files**: `src/frontend/src/app/router/index.ts`, `src/frontend/src/app/layouts/AppLayout.vue`, and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`.
 - **Implementation Notes**: Registered the `/history` child route (`name: 'history'`, lazy-loading `@/features/history/views/HistoryView.vue`, `meta: { requiresAuth: true, title: 'History & Reports - PrIMA' }`) in `src/frontend/src/app/router/index.ts`. Updated `src/frontend/src/app/layouts/AppLayout.vue` (the actual layout path imported by the router): activated the `History & Reports` sidebar navigation item as a `<RouterLink to="/history">` with `isHistoryRoute` (`route.path.startsWith('/history')`) active styling, removed the disabled styling, `"Coming in Stage 4"` tooltip, and `Stage 4` pill, and updated the header stage badge (`Stage 1` -> `v1.0-rc`) and footer version badge (`v1.0-stage1` -> `v1.0-rc`). Verified cleanly via `npx vue-tsc -b --noEmit` (exit code 0) and `npm run build` (`vue-tsc -b && vite build`, exit code 0 in 7.04s, emitting `HistoryView-BiAhHyXW.js`) in `src/frontend`.
 
 ---
@@ -483,7 +483,7 @@ Completion Criteria:
 3. Project compiles cleanly via `npm run build`.
 
 Notes:
-- **Changed Files**: `src/frontend/src/features/dashboard/components/SummaryCountersBar.vue`, `src/frontend/src/features/issues/components/WorkbenchHeader.vue`, `src/frontend/src/features/issues/views/IssueDetailView.vue`, and `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`.
+- **Changed Files**: `src/frontend/src/features/dashboard/components/SummaryCountersBar.vue`, `src/frontend/src/features/issues/components/WorkbenchHeader.vue`, `src/frontend/src/features/issues/views/IssueDetailView.vue`, and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`.
 - **Implementation Notes**: Activated Tile 5 (`Resolved Today`) in `SummaryCountersBar.vue` (`S-01`) as a `<button>` with `cursor-pointer` and emerald hover transitions, removing the Stage 1 lock icon and disabled tooltip and routing via `router.push({ path: '/history', query: { preset: 'Today', status: 'Resolved' } })`. Updated `WorkbenchHeader.vue` and `IssueDetailView.vue` (`S-02`) to inspect `route.query.from === 'history'`, render `← Back to History` (instead of `Back to Dashboard`), and return via `router.back()` when `window.history.state?.back` is present with fallback to `router.push('/history')` (or `'/'`), preserving `S-07` URL query state (`preset`, `status`) and retaining read-only action bar rendering for `Resolved`/`Dismissed` issues. Verified zero cross-slice imports (`rg -n "features/history"` returned 0 matches in `dashboard`/`issues`), `npx vue-tsc -b --noEmit` (exit code 0), and `npm run build` (`vue-tsc -b && vite build`, exit code 0 in 6.98s) in `src/frontend`.
 
 ---
@@ -565,7 +565,7 @@ Completion Criteria:
 4. Running `npm run audit:compliance` succeeds cleanly with code 0.
 
 Notes:
-- **Changed Files**: `src/frontend/scripts/audit-frontend-compliance.mjs`, `src/frontend/package.json`, `src/frontend/src/features/issues/api/issueDetail.keys.ts`, `src/frontend/src/features/issues/api/useIssueDetailQueries.ts`, `src/frontend/src/features/issues/components/WorkbenchHeader.vue`, `src/frontend/src/features/issues/views/IssueDetailView.vue`, and `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`.
+- **Changed Files**: `src/frontend/scripts/audit-frontend-compliance.mjs`, `src/frontend/package.json`, `src/frontend/src/features/issues/api/issueDetail.keys.ts`, `src/frontend/src/features/issues/api/useIssueDetailQueries.ts`, `src/frontend/src/features/issues/components/WorkbenchHeader.vue`, `src/frontend/src/features/issues/views/IssueDetailView.vue`, and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`.
 - **Implementation Notes**: Created `src/frontend/scripts/audit-frontend-compliance.mjs` (ESM Node script) and registered `"audit:compliance": "node scripts/audit-frontend-compliance.mjs"` in `src/frontend/package.json`. The script recursively scans `src/frontend/src/` (`.vue`, `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`) and asserts 4 quality gates: `[no-paginator]` on Vue `<template>` blocks in `dashboard`/`detectors`/`history` (`S-01`, `S-03`, `S-06`, `S-07`), `[no-external-charts]` against charting packages (`chart.js`, `echarts`, `apexcharts`, etc.), `[no-native-dialogs]` against `window.alert()`/`window.confirm()`, and `[no-cross-slice-imports]` across `src/features/{auth,dashboard,issues,detectors,history}/` (supporting both `@/features/...` aliases and relative imports, single-line and multi-line). Resolved 2 pre-existing cross-slice imports discovered by the audit in `S-02` (`IssueDetailView.vue` and `WorkbenchHeader.vue` importing `useDetectorDetailQuery` from `@/features/detectors/api/useDetectorQueries`) by adding `issueDetailKeys.detectorDetail` and `useIssueDetectorDetailQuery` inside `src/features/issues/api/`. Verified via `npm run audit:compliance` (76 files scanned, 0 violations, exit code 0) and `npm run build` (`vue-tsc -b && vite build`, exit code 0 in 7.70s).
 
 ---
@@ -598,7 +598,7 @@ Completion Criteria:
    - `npm run build` succeeds cleanly with 0 TypeScript/Vue errors.
 
 Notes:
-- **Changed Files**: `src/backend/PrIMA.Api/Seeding/DevelopmentDemoDataSeeder.cs`, `src/backend/PrIMA.Api.Tests/Integration/EndToEndStage4ReliabilityReportingSmokeTests.cs` (created), and `docs/issues/IS004-PRIMA-STAGE-4-IMPLEMENTATION-PLAN.md`.
+- **Changed Files**: `src/backend/PrIMA.Api/Seeding/DevelopmentDemoDataSeeder.cs`, `src/backend/PrIMA.Api.Tests/Integration/EndToEndStage4ReliabilityReportingSmokeTests.cs` (created), and `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-PLAN.md`.
 - **Implementation Notes**: Expanded `DevelopmentDemoDataSeeder.cs` (actual repo path `src/backend/PrIMA.Api/Seeding/DevelopmentDemoDataSeeder.cs`) with `SeedTodayInspectionRunsAsync` (deterministic `Passed` and `ExecutionFailed` runs within today's WIB operational window, plus 65 historical 30-day runs for `BillingDetectorId` preserving >90% 30-day pass rate) and `SeedHistoricalCohortIssuesAsync` (idempotent cohorts for resolved today, resolved last week, dismissed last week, reopened today and reopened last week with superseded prior governance records, and historical open across `DataIntegrity`, `ProcessIntegrity`, and `Infrastructure` scopes and `Low`/`Medium`/`High`/`Critical` severities). Created `[Collection("ApiTestCollection")]` integration smoke test `EndToEndStage4ReliabilityReportingSmokeTests` authenticating `ahmad.budi`, querying `GET /api/history/reliability-kpi` for WIB `Today` and `This Month` (asserting all 6 KPI metrics, `ScopeBreakdown`, and `SeverityBreakdown`), querying `GET /api/history/issues?status=Resolved` for both ranges, and verifying `limit=2000` clamping to `ClampedLimit = 1000`.
 - **Verification**:
   - `dotnet test src/backend/PrIMA.slnx`: `Passed! - Failed: 0, Passed: 324, Skipped: 0, Total: 324` (`Duration: 18 s`).
@@ -610,3 +610,5 @@ Notes:
 # 6. Change Log
 
 - 2026-11-22: Initial creation of Stage 4 Implementation Plan covering DbUp 004 index migration, backend CQRS history Minimal APIs, contract synchronization, frontend `S-07` reporting slice, cross-screen navigation linkages, and full-stack v1.0 quality gate verification suites. Plan structure released for execution (`Execution Approval: APPROVED`).
+
+

@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 2 — Issue Triage, Investigation & Verification-Gated Resolution Implementation Plan
-Code: PRIMA-STAGE-2
+Code: I0002-JD
 Artifact: IMPLEMENTATION-PLAN
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -15,13 +15,13 @@ Implement Stage 2 ("Issue Triage, Investigation & Verification-Gated Resolution"
 Planning Mode: FEATURE-PLANNING
 
 Referenced artifacts:
-- ISSUE: `docs/issues/IS002-PRIMA-STAGE-2-ISSUE.md`
+- ISSUE: `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ISSUE.md`
 - FEATURE: `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (Stage 2), `docs/PRIMA-USE-CASE-DISCOVERY.md` (A-3, B-1, B-2, B-3, C-1, C-2, C-3, D-1, D-3, D-4), `docs/PRIMA-SCREEN-INVENTORY.md` (S-02, M-01, M-02, M-03), `docs/PRIMA-UI-UX-GUIDELINE.md`
-- ARCHITECTURE: `docs/issues/IS002-PRIMA-STAGE-2-ARCHITECTURE.md` (and baseline `docs/PRIMA-ARCHITECTURE.md`)
-- FEASIBILITY-ASSESSMENT: `docs/issues/IS002-PRIMA-STAGE-2-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`)
+- ARCHITECTURE: `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ARCHITECTURE.md` (and baseline `docs/PRIMA-ARCHITECTURE.md`)
+- FEASIBILITY-ASSESSMENT: `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`)
 
 Architecture Applicability: ARCHITECTURE-REQUIRED  
-The target architecture artifact `docs/issues/IS002-PRIMA-STAGE-2-ARCHITECTURE.md` authoritatively defines the technical realization, domain aggregate invariants (`BR-PRIMA-004`, `BR-PRIMA-006`, `BR-PRIMA-008`), database migration `003_IssueActivityLogs.sql`, audit trail transactional persistence (`BR-PRIMA-009`), Minimal API command and composite query endpoints, verification invalidation on active recurrence and remediation retry (`GAP-005`, `OQ-005`), and frontend `S-02` Issue Detail Workbench components and modals (`M-01`–`M-03`).
+The target architecture artifact `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ARCHITECTURE.md` authoritatively defines the technical realization, domain aggregate invariants (`BR-PRIMA-004`, `BR-PRIMA-006`, `BR-PRIMA-008`), database migration `003_IssueActivityLogs.sql`, audit trail transactional persistence (`BR-PRIMA-009`), Minimal API command and composite query endpoints, verification invalidation on active recurrence and remediation retry (`GAP-005`, `OQ-005`), and frontend `S-02` Issue Detail Workbench components and modals (`M-01`–`M-03`).
 
 ---
 
@@ -787,4 +787,6 @@ Notes: Executed complete end-to-end build verification, type-checking, and smoke
 
 # 6. Change Log
 
-- 2026-11-21: Initial Implementation Plan created for PrIMA Stage 2 (`Code: PRIMA-STAGE-2`), structured into 5 phases and 18 slices following `docs/issues/IS002-PRIMA-STAGE-2-ARCHITECTURE.md` and approved feasibility decisions. Execution Approval granted (`APPROVED`).
+- 2026-11-21: Initial Implementation Plan created for PrIMA Stage 2 (`Code: I0002-JD`), structured into 5 phases and 18 slices following `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ARCHITECTURE.md` and approved feasibility decisions. Execution Approval granted (`APPROVED`).
+
+

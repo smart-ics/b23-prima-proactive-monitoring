@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 3 — Detector Portfolio, Automated Supervision & Webhook Verification Implementation Plan
-Code: PRIMA-STAGE-3
+Code: I0003-JD
 Artifact: IMPLEMENTATION-PLAN
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -15,13 +15,13 @@ Implement Stage 3 ("Detector Portfolio, Automated Supervision & Webhook Verifica
 Planning Mode: FEATURE-PLANNING
 
 Referenced artifacts:
-- ISSUE: `docs/issues/IS003-PRIMA-STAGE-3-ISSUE.md`
+- ISSUE: `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-ISSUE.md`
 - FEATURE: `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (Stage 3), `docs/PRIMA-USE-CASE-DISCOVERY.md` (`D-2`, `E-1`–`E-7`, `F-1`–`F-2`, `G-1`–`G-2`), `docs/PRIMA-SCREEN-INVENTORY.md` (`S-03`–`S-06`, `S-01`/`S-02` upgrades), `docs/PRIMA-UI-UX-GUIDELINE.md`
-- ARCHITECTURE: `docs/issues/IS003-PRIMA-STAGE-3-ARCHITECTURE.md` (and baseline `docs/PRIMA-ARCHITECTURE.md`)
-- FEASIBILITY-ASSESSMENT: `docs/issues/IS003-PRIMA-STAGE-3-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`)
+- ARCHITECTURE: `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-ARCHITECTURE.md` (and baseline `docs/PRIMA-ARCHITECTURE.md`)
+- FEASIBILITY-ASSESSMENT: `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`)
 
 Architecture Applicability: ARCHITECTURE-REQUIRED  
-The target architecture artifact `docs/issues/IS003-PRIMA-STAGE-3-ARCHITECTURE.md` authoritatively defines the technical realization, domain aggregate invariants (`BR-PRIMA-003`, `BR-PRIMA-005`, `BR-PRIMA-010`), background worker architecture (`MonitoringSupervisorWorker`), webhook client resiliency (`DetectorWebhookClient`), extended telemetry ingestion (`IngestTelemetryHandler`), Minimal API query and command endpoints (`Features/Detectors/*`, `Features/Issues/*`), and frontend `S-03`–`S-06` views and cross-feature integrations (`S-01`, `S-02`, `AppLayout.vue`).
+The target architecture artifact `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-ARCHITECTURE.md` authoritatively defines the technical realization, domain aggregate invariants (`BR-PRIMA-003`, `BR-PRIMA-005`, `BR-PRIMA-010`), background worker architecture (`MonitoringSupervisorWorker`), webhook client resiliency (`DetectorWebhookClient`), extended telemetry ingestion (`IngestTelemetryHandler`), Minimal API query and command endpoints (`Features/Detectors/*`, `Features/Issues/*`), and frontend `S-03`–`S-06` views and cross-feature integrations (`S-01`, `S-02`, `AppLayout.vue`).
 
 ---
 
@@ -538,7 +538,7 @@ Changed files:
 - `src/backend/PrIMA.Api/Program.cs`
 - `src/backend/PrIMA.Api.Tests/Fixtures/PrIMAApiFactory.cs`
 - `src/backend/PrIMA.Api.Tests/Integration/DetectorManagementCommandEndpointTests.cs`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -598,7 +598,7 @@ Changed files:
 - `src/backend/PrIMA.Api/Features/Issues/IssueLifecycleEndpoints.cs`
 - `src/backend/PrIMA.Api/Program.cs`
 - `src/backend/PrIMA.Api.Tests/Integration/WebhookExecutionEndpointsTests.cs`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -639,7 +639,7 @@ Changed files:
 - `src/backend/PrIMA.Api/swagger.json`
 - `src/frontend/scripts/generate-api.js`
 - `src/frontend/src/shared/types/api.generated.ts`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -697,7 +697,7 @@ Changed files:
 - `src/backend/PrIMA.Api/Domain/Detectors/MonitoringScope.cs`
 - `src/backend/PrIMA.Api/Features/Detectors/RegisterDetector/RegisterDetectorValidator.cs`
 - `src/backend/PrIMA.Api/Features/Detectors/UpdateDetector/UpdateDetectorValidator.cs`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -750,7 +750,7 @@ Changed files:
 - `src/frontend/src/features/detectors/views/DetectorListView.vue`
 - `src/frontend/src/app/layouts/AppLayout.vue`
 - `src/frontend/src/app/router/index.ts`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -802,7 +802,7 @@ Changed files:
 - `src/frontend/src/features/detectors/views/DetectorDetailView.vue`
 - `src/frontend/src/features/detectors/views/DetectorFormView.vue`
 - `src/frontend/src/app/router/index.ts`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -849,7 +849,7 @@ Notes: Implemented `DetectorFormView.vue` (`S-05`) for detector registration and
 Changed files:
 - `src/frontend/src/features/detectors/views/DetectorFormView.vue`
 - `src/frontend/src/app/router/index.ts`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -896,7 +896,7 @@ Changed files:
 - `src/frontend/src/features/detectors/components/index.ts`
 - `src/frontend/src/features/detectors/views/InspectionRunLogView.vue`
 - `src/frontend/src/app/router/index.ts`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -951,7 +951,7 @@ Changed files:
 - `src/frontend/src/features/issues/components/VerificationRecordCard.vue`
 - `src/frontend/src/features/issues/api/useIssueDetailQueries.ts`
 - `src/frontend/src/features/issues/views/IssueDetailView.vue`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -1002,7 +1002,7 @@ Notes: Updated `DevelopmentDemoDataSeeder.cs` with full Stage 3 operational demo
 Changed files:
 - `src/backend/PrIMA.Api/Seeding/DevelopmentDemoDataSeeder.cs`
 - `src/backend/PrIMA.Api.Tests/Integration/DevelopmentDemoDataSeederTests.cs`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -1045,7 +1045,7 @@ Changed files:
 - `src/backend/PrIMA.Api.Tests/Integration/WebhookExecutionEndpointsTests.cs`
 - `src/backend/PrIMA.Api.Tests/Integration/TelemetryExecutionFailedTests.cs`
 - `src/backend/PrIMA.Api.Tests/Fixtures/PrIMAApiFactory.cs`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
@@ -1092,10 +1092,12 @@ Changed files:
 - `src/backend/PrIMA.Api.Tests/Integration/DetectorWebhookClientTests.cs`
 - `src/backend/PrIMA.Api.Tests/Integration/TelemetryExecutionFailedTests.cs`
 - `src/backend/PrIMA.Api.Tests/Integration/EndToEndManualResolutionSmokeTests.cs`
-- `docs/issues/IS003-PRIMA-STAGE-3-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-PLAN.md`
 
 ---
 
 # 6. Change Log
 
-- 2026-11-21: Initial Implementation Plan created for PrIMA Stage 3 (`Code: PRIMA-STAGE-3`), structured into 5 phases and 20 slices following `docs/issues/IS003-PRIMA-STAGE-3-ARCHITECTURE.md` and approved feasibility decisions. Execution Approval granted (`APPROVED`).
+- 2026-11-21: Initial Implementation Plan created for PrIMA Stage 3 (`Code: I0003-JD`), structured into 5 phases and 20 slices following `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-ARCHITECTURE.md` and approved feasibility decisions. Execution Approval granted (`APPROVED`).
+
+

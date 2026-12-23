@@ -2,7 +2,7 @@
 
 ## Metadata
 
-ID: PRIMA-STAGE-5
+ID: I0005-JD
 Type: CHANGE-REQUEST
 Status: OPEN
 Title: Implement PrIMA Stage 5 — Detector Handshake Protocol, Pilot SIMRS Detector Suite & Hospital Production Rollout
@@ -63,10 +63,11 @@ From a business, clinical IT, and operational perspective, completing Stage 5 ac
 - `docs/PRIMA-USE-CASE-DISCOVERY.md` — End-to-end validation of Use Cases `A-1` through `H-2`, plus Detector Handshake Enrollment
 - `docs/PRIMA-SCREEN-INVENTORY.md` — `S-03` (Detector List Enrollment Token Modal), `S-05` (Detector Form Handshake Mode)
 - `docs/PRIMA-ARCHITECTURE.md` — Ingestion pipeline, detector lifecycle, authentication models, and security architecture
-- `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md` through `IS004-PRIMA-STAGE-4-ISSUE.md` — Baseline completed stage issue records
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md` through `docs/issues/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE/I0004-JD-PRIMA-STAGE-4-ANALYTICS-GATE-ISSUE.md` — Baseline completed stage issue records
 
 ## Notes
 
 - **Scope Boundary:** This ISSUE encompasses Stage 5 deliverables: zero-drift handshake enrollment, the reference runner SDK, 6 pilot SIMRS detectors across 4 scopes, production hardening, UAT, and hypercare enablement.
 - **Intake Boundary:** In accordance with `ics-issue-creation` and SDLC role separation, this ISSUE artifact documents the formal change request and desired business outcomes without prescribing architecture solutions, implementation details, planning, or testing strategy.
 - **Safety Priority:** Execution of pilot detectors must strictly adhere to `BR-PRIMA-007`—zero modifications to SIMRS transactional databases, dedicated read-only credentials, strict query timeouts, and zero locks on production tables.
+

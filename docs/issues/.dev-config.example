@@ -1,0 +1,12 @@
+# .dev-config.example — Personal developer settings template
+# Copy this file to .dev-config and set your own values.
+# .dev-config is git-ignored; this template is shared.
+#
+# KEY=VALUE, one per line.
+
+# Identity (required): your 2-letter dev code (see AGENTS.md §3).
+dev.code=JD
+
+# Optional examples:
+# git.branch.prefix=dev-JD-
+# agent.model=

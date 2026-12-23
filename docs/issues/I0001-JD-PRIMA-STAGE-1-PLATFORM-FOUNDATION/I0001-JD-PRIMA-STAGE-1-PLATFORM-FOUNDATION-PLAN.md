@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 1 — Platform Foundation & Core Telemetry Ingestion Implementation Plan
-Code: PRIMA-STAGE-1
+Code: I0001-JD
 Artifact: IMPLEMENTATION-PLAN
 Version: 1.0
 LastUpdated: 2026-11-20
@@ -15,13 +15,13 @@ Implement Stage 1 ("Platform Foundation & Core Telemetry Ingestion") of the PrIM
 Planning Mode: FEATURE-PLANNING
 
 Referenced artifacts:
-- ISSUE: `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`
+- ISSUE: `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`
 - FEATURE: `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (Stage 1), `docs/PRIMA-USE-CASE-DISCOVERY.md` (A-1, A-2), `docs/PRIMA-SCREEN-INVENTORY.md` (S-00, S-01), `docs/PRIMA-UI-UX-GUIDELINE.md`
-- ARCHITECTURE: `docs/issues/IS001-PRIMA-STAGE-1-ARCHITECTURE.md`
-- FEASIBILITY-ASSESSMENT: `docs/issues/IS001-PRIMA-STAGE-1-FEASIBILITY-ASSESSMENT.md`
+- ARCHITECTURE: `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ARCHITECTURE.md`
+- FEASIBILITY-ASSESSMENT: `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-FEASIBILITY-ASSESSMENT.md`
 
 Architecture Applicability: ARCHITECTURE-REQUIRED
-The target architecture artifact `docs/issues/IS001-PRIMA-STAGE-1-ARCHITECTURE.md` authoritatively defines the technical realization, schema fixes (`GAP-003`), batch ingestion contract (`GAP-002`), recurrence reopening updates (`GAP-005`), API key authentication (`OQ-001`), officer JWT authorization (`OQ-002`, `OQ-003`), dashboard feed query semantics (`OQ-005`), and frontend UI/UX boundaries (`OQ-006`).
+The target architecture artifact `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ARCHITECTURE.md` authoritatively defines the technical realization, schema fixes (`GAP-003`), batch ingestion contract (`GAP-002`), recurrence reopening updates (`GAP-005`), API key authentication (`OQ-001`), officer JWT authorization (`OQ-002`, `OQ-003`), dashboard feed query semantics (`OQ-005`), and frontend UI/UX boundaries (`OQ-006`).
 
 ---
 
@@ -319,7 +319,7 @@ Changed Files:
 - `src/backend/PrIMA.Api/Domain/Issues/Occurrence.cs`
 - `src/backend/PrIMA.Api/Domain/Issues/SeverityRank.cs`
 - `src/backend/PrIMA.Api/Domain/Issues/TelemetryEvidence.cs`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -379,7 +379,7 @@ Changed Files:
 - `src/backend/PrIMA.Api/Infrastructure/Persistence/DetectorRepository.cs`
 - `src/backend/PrIMA.Api/Infrastructure/Persistence/IssueRepository.cs`
 - `src/backend/PrIMA.Api/Program.cs`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -438,7 +438,7 @@ Changed Files:
 - `src/backend/PrIMA.Api/Features/Auth/LoginHandler.cs`
 - `src/backend/PrIMA.Api/Features/Auth/LoginEndpoint.cs`
 - `src/backend/PrIMA.Api/Program.cs`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -507,7 +507,7 @@ Changed Files:
 - `src/backend/PrIMA.Api/Features/Ingestion/IngestTelemetryHandler.cs`
 - `src/backend/PrIMA.Api/Features/Ingestion/IngestTelemetryEndpoint.cs`
 - `src/backend/PrIMA.Api/Program.cs`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -570,7 +570,7 @@ Changed Files:
 - `src/backend/PrIMA.Api/Features/Issues/GetDashboardFeed/GetDashboardFeedResponse.cs`
 - `src/backend/PrIMA.Api/Features/Issues/GetDashboardFeed/IssueFeedItemDto.cs`
 - `src/backend/PrIMA.Api/Program.cs`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -627,7 +627,7 @@ Changed Files:
 - `src/backend/PrIMA.Api/Seeding/DevelopmentDemoDataSeeder.cs`
 - `src/backend/PrIMA.Api/Program.cs`
 - `src/tools/telemetry-simulator/simulate.mjs`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -686,7 +686,7 @@ Changed Files:
 - `src/frontend/src/features/auth/views/LoginView.vue`
 - `src/frontend/src/features/dashboard/views/DashboardView.vue`
 - `src/frontend/src/main.ts`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -731,7 +731,7 @@ Implementation Notes:
 
 Changed Files:
 - `src/frontend/src/features/auth/views/LoginView.vue`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -812,7 +812,7 @@ Changed Files:
 - `src/frontend/src/features/dashboard/components/DashboardFilterBar.vue`
 - `src/frontend/src/features/dashboard/components/ActiveIssueFeed.vue`
 - `src/frontend/src/features/dashboard/views/DashboardView.vue`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -891,7 +891,7 @@ Changed Files:
 - `src/backend/PrIMA.Api.Tests/Integration/AuthEndpointsTests.cs`
 - `src/backend/PrIMA.Api.Tests/Integration/IngestionEndpointsTests.cs`
 - `src/backend/PrIMA.Api.Tests/Integration/DashboardFeedTests.cs`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
@@ -950,10 +950,11 @@ Changed Files:
 - `src/backend/PrIMA.Api/Properties/launchSettings.json`
 - `src/frontend/vite.config.ts`
 - `src/tools/telemetry-simulator/simulate.mjs`
-- `docs/issues/IS001-PRIMA-STAGE-1-IMPLEMENTATION-PLAN.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-PLAN.md`
 
 ---
 
 # 6. Change Log
 
 - 2026-11-20: Initial implementation plan created and approved for PrIMA Stage 1 (Walking Skeleton & Live Ingestion Pipeline). Plan structure finalized with 5 phases, 14 continuous slices, and explicit DAG dependencies. `Execution Approval: APPROVED` granted.
+

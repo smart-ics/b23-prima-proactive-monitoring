@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 1 — Platform Foundation & Core Telemetry Ingestion
-Code: PRIMA-STAGE-1
+Code: I0001-JD
 Artifact: FEASIBILITY-ASSESSMENT
 Version: 1.0
 LastUpdated: 2026-11-20
@@ -9,7 +9,7 @@ Status: READY-FOR-PLANNING
 
 # 1. Request Summary
 
-Assess the feasibility of `IS001-PRIMA-STAGE-1-ISSUE.md` (`ID: PRIMA-STAGE-1`, `Type: CHANGE-REQUEST`): implementing Stage 1 ("Platform Foundation & Core Telemetry Ingestion") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to deliver the **Walking Skeleton & Live Ingestion Pipeline** milestone.
+Assess the feasibility of `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md` (`ID: I0001-JD`, `Type: CHANGE-REQUEST`): implementing Stage 1 ("Platform Foundation & Core Telemetry Ingestion") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to deliver the **Walking Skeleton & Live Ingestion Pipeline** milestone.
 
 In scope for Stage 1:
 1. **Authenticated Officer Access (`S-00`):** Individual officer sign-in issuing JWT Bearer tokens for deterministic action attribution, inline invalid-credential feedback, and post-login redirect restoration.
@@ -26,7 +26,7 @@ Explicitly out of scope for Stage 1:
 - **Stage 5:** Pilot SIMRS Detector Suite (`BR-PRIMA-007`) and hospital production hardening/rollout.
 
 Referenced artifacts:
-- `ISSUE`: `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`
+- `ISSUE`: `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`
 - `DOMAIN`: `docs/PRIMA-DOMAIN.md`
 - `FEATURE` (pre-existing outcome specifications): `docs/PRIMA-DEVELOPMENT-ROADMAP.md`, `docs/PRIMA-USE-CASE-DISCOVERY.md`, `docs/PRIMA-SCREEN-INVENTORY.md`, `docs/PRIMA-UI-UX-GUIDELINE.md`, `docs/PrIMA - Product Definition.md`
 - Pre-existing Technical Architecture Specification: `docs/PRIMA-ARCHITECTURE.md`
@@ -41,7 +41,7 @@ Assess Stage 1 feasibility against existing specifications and the current works
 
 ## Existing Behavior
 
-- The repository is at initial commit `a27e89a` and contains only specification documents under `docs/` and the intake issue `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`.
+- The repository is at initial commit `a27e89a` and contains only specification documents under `docs/` and the intake issue `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`.
 - The `src/` directory is completely empty: there is no `.NET` solution or project, no DbUp SQL migration scripts, no database seed script, no Vue 3 application, no generated OpenAPI TypeScript contract (`api.generated.ts`), no telemetry simulator, and no automated test project.
 - Companion specifications (`docs/PrIMA - Product Definition.md`, `docs/PRIMA-DOMAIN.md`, `docs/PRIMA-USE-CASE-DISCOVERY.md`, `docs/PRIMA-SCREEN-INVENTORY.md`, `docs/PRIMA-UI-UX-GUIDELINE.md`, `docs/PRIMA-ARCHITECTURE.md`, and `docs/PRIMA-DEVELOPMENT-ROADMAP.md`) define the full 5-stage system and contain several cross-document contradictions and unspecified Stage 1 mechanics documented in Sections 3 and 4.
 
@@ -70,7 +70,7 @@ Assess Stage 1 feasibility against existing specifications and the current works
 | GAP-003 | CRITICAL | CLOSED | `001_InitialSchema.sql` structural defects and cross-spec enum mismatches: `dbo.Occurrences` omits `InspectionRunId` FK (needed by `PRIMA-DOMAIN.md §5.7`, `S-02`, and `S-06`) and marks `SourceTable`/`RecordKeys` `NOT NULL` (breaking non-DB `Infrastructure` probes); `IX_Issues_Status_Severity` indexes `CurrentSeverity NVARCHAR(20)`, sorting alphabetically (`Medium > Low > High > Critical`); `dbo.Detectors.Name` lacks a `UNIQUE` constraint (`S-05`); governance tables lack cycle-superseded tracking for `BR-PRIMA-002`; `dbo.Issues` omits `OccurrenceCount` and `DismissedAtUtc`; and `ActionCategory` / `DismissalReason` string literals conflict across Domain, Roadmap, and Architecture DDL comments. |
 | GAP-004 | CRITICAL | CLOSED | Missing detector guardrails and Stage 1 `ExecutionFailed` boundary in `IngestTelemetryHandler`: `PRIMA-ARCHITECTURE.md §4.3` omits unknown `detectorId` existence validation and `PRIMA-DOMAIN.md §6.1` rejection of `Paused`/`Retired` detectors, and does not specify Stage 1 behavior for `ExecutionFailed` (whose `BR-PRIMA-005` `Infrastructure` issue synthesis is deferred to Stage 3). |
 | GAP-005 | CRITICAL | CLOSED | `BR-PRIMA-002` auto-reopen persistence and state-reset ambiguity: `PRIMA-ARCHITECTURE.md §4.2.1` nulls `Dismissal` and `LatestVerification` in memory without defining SQL audit preservation (forbidding `DELETE`), `LatestRemediation` invalidation, or reset semantics for `CurrentAssignee`, `AcknowledgedAtUtc`, `ResolvedAtUtc`, `CurrentSeverity`, and `EscalationLevel`. |
-| GAP-006 | MAJOR | CLOSED | `BR-PRIMA-003` Stage 1 vs. Stage 3 contradiction: `PRIMA-ARCHITECTURE.md §4.2.1` calls `CheckRecurrenceEscalation()` inside `Issue.RecordRecurringOccurrence()` (`_occurrences.Count >= 5`), contradicting `IS001` and `PRIMA-DEVELOPMENT-ROADMAP.md` (which defer all `BR-PRIMA-003` escalation and `↑ Escalated` UI cues to Stage 3) and causing repeated severity elevation on every occurrence `>= 5`. |
+| GAP-006 | MAJOR | CLOSED | `BR-PRIMA-003` Stage 1 vs. Stage 3 contradiction: `PRIMA-ARCHITECTURE.md §4.2.1` calls `CheckRecurrenceEscalation()` inside `Issue.RecordRecurringOccurrence()` (`_occurrences.Count >= 5`), contradicting `I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION` and `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (which defer all `BR-PRIMA-003` escalation and `↑ Escalated` UI cues to Stage 3) and causing repeated severity elevation on every occurrence `>= 5`. |
 | GAP-007 | MAJOR | CLOSED | `CorrelationKey` canonicalization and recurring-finding metadata ambiguity: `PRIMA-ARCHITECTURE.md §4.3` uses a GUID prefix (`"{DetectorId}:{TargetEntityReference}"`) whereas `PRIMA-UI-UX-GUIDELINE.md §6.3` illustrates `DET-01:...`; `PRIMA-DOMAIN.md §5.4` requires case-insensitive determinism without defining trimming/casing normalization; `BR-PRIMA-001` parenthetical omits `Reopened`; and handling of changed `Title`/`BaseSeverity` on recurrence or duplicate `targetEntityReference` inside one batch is unspecified. |
 | GAP-008 | MAJOR | CLOSED | SDLC Permanent Knowledge alignment: no standalone `PRIMA-STAGE-1-FEATURE.md` artifact exists (Stage 1 user outcomes live across Roadmap, Use Case Discovery, and Screen Inventory), and `docs/PRIMA-ARCHITECTURE.md` predates the Stage 1 gap-closure decisions. |
 
@@ -325,7 +325,7 @@ Status: CLOSED
 Strictly defer all `BR-PRIMA-003` dynamic severity escalation (both unacknowledged SLA timeout and `>= 5` recurrence threshold) to Stage 3. In Stage 1, `Issue.RecordRecurringOccurrence` only appends the immutable `Occurrence`, updates `LastOccurrenceAtUtc` and `OccurrenceCount`, and performs `BR-PRIMA-002` reopening when `Status` is `Resolved` or `Dismissed`; `EscalationLevel` remains `0` throughout Stage 1.
 
 ### Rationale
-Aligns code behavior cleanly with `IS001-PRIMA-STAGE-1-ISSUE.md` and `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (which assign `BR-PRIMA-003`, `dbo.IssueActivityLogs`, and `↑ Escalated` dashboard cues to Stage 3) and prevents undocumented Stage 1 severity escalation without audit logs or UI indicators.
+Aligns code behavior cleanly with `I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION` and `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (which assign `BR-PRIMA-003`, `dbo.IssueActivityLogs`, and `↑ Escalated` dashboard cues to Stage 3) and prevents undocumented Stage 1 severity escalation without audit logs or UI indicators.
 
 ### Impact
 Removes `CheckRecurrenceEscalation()` from Stage 1 `Issue.RecordRecurringOccurrence` and postpones all `EscalationLevel` increments to Stage 3.
@@ -589,7 +589,7 @@ All 8 gaps (`GAP-001`–`GAP-008`) and 6 open questions (`OQ-001`–`OQ-006`) ar
 # 11. References
 
 Referenced artifacts:
-- `ISSUE`: `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`
+- `ISSUE`: `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`
 - `DOMAIN`: `docs/PRIMA-DOMAIN.md`
 - `FEATURE` (pre-existing outcome specs): `docs/PRIMA-DEVELOPMENT-ROADMAP.md`, `docs/PRIMA-USE-CASE-DISCOVERY.md`, `docs/PRIMA-SCREEN-INVENTORY.md`, `docs/PRIMA-UI-UX-GUIDELINE.md`, `docs/PrIMA - Product Definition.md`
 - Pre-existing Technical Architecture Specification: `docs/PRIMA-ARCHITECTURE.md`
@@ -598,7 +598,7 @@ Referenced codebase locations:
 - `src/` (currently empty; greenfield target for `src/backend/PrIMA.Api/`, `src/backend/PrIMA.Api.Tests/`, `src/frontend/`, and `src/tools/telemetry-simulator/simulate.mjs`)
 
 Referenced documents:
-- `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`
 - `docs/PRIMA-DEVELOPMENT-ROADMAP.md`
 - `docs/PRIMA-DOMAIN.md`
 - `docs/PRIMA-ARCHITECTURE.md`
@@ -606,3 +606,4 @@ Referenced documents:
 - `docs/PRIMA-UI-UX-GUIDELINE.md`
 - `docs/PRIMA-USE-CASE-DISCOVERY.md`
 - `docs/PrIMA - Product Definition.md`
+

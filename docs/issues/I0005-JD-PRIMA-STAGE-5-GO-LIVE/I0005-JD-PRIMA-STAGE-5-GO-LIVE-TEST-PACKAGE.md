@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 5 — Detector Handshake Protocol, Pilot SIMRS Detector Suite & Hospital Production Rollout Test Package
-Code: PRIMA-STAGE-5
+Code: I0005-JD
 Artifact: TEST-PACKAGE
 Version: 1.0
 LastUpdated: 2026-11-22
@@ -11,7 +11,7 @@ Status: READY-FOR-TESTING
 
 This test package provides formal, human-executable verification procedures for **PrIMA Stage 5: Detector Handshake Protocol, Pilot SIMRS Detector Suite & Hospital Production Rollout** (`Hospital On-Premise Production Go-Live & Automated Detector Enrollment` milestone).
 
-It synthesizes the operational requirements and scenario scripts from `docs/operations/PRIMA-UAT-AND-HYPERCARE-PLAYBOOK.md`, the architectural specifications in `docs/issues/IS005-PRIMA-STAGE-5-ARCHITECTURE.md`, and the completed implementation slices from `docs/issues/IS005-PRIMA-STAGE-5-IMPLEMENTATION-PLAN.md`.
+It synthesizes the operational requirements and scenario scripts from `docs/operations/PRIMA-UAT-AND-HYPERCARE-PLAYBOOK.md`, the architectural specifications in `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-ARCHITECTURE.md`, and the completed implementation slices from `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-PLAN.md`.
 
 The test package validates the completed system end-to-end against a live running hospital staging environment, covering:
 1. **Universal Incident Lifecycle & Operations (`S-01`, `S-02`, Use Cases `A-1` through `D-4`):** Issue triage, officer assignment, justified dismissal (>=20 chars rationale), occurrence timeline inspection, structured financial and non-financial telemetry evidence, remediation recording, and the mandatory Verification Gate (`D-2` automated webhook re-run vs. `D-3` manual verification).
@@ -738,3 +738,5 @@ Upon approval of this TEST-PACKAGE:
 2. **Issue Creation (`ica-issuer`):** If any test fails, record the defect details and hand off to the Issuer to generate formal `BUG` ISSUE artifacts.
 3. **Gate Approval (`ica-tester`):** Grant `TEST PASSED` gate once 100% of test cases are `PASS`.
 4. **Production Go-Live & Hypercare:** Transition to 2-week production hypercare governed by `docs/operations/PRIMA-UAT-AND-HYPERCARE-PLAYBOOK.md §4`.
+
+

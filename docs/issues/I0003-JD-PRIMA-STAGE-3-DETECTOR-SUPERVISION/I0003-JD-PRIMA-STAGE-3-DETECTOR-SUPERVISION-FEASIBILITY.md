@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 3 — Detector Portfolio, Automated Supervision & Webhook Verification
-Code: PRIMA-STAGE-3
+Code: I0003-JD
 Artifact: FEASIBILITY-ASSESSMENT
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -9,7 +9,7 @@ Status: READY-FOR-PLANNING
 
 # 1. Request Summary
 
-Assess the feasibility of `IS003-PRIMA-STAGE-3-ISSUE.md` (`ID: PRIMA-STAGE-3`, `Type: CHANGE-REQUEST`): implementing Stage 3 ("Detector Portfolio, Automated Supervision & Webhook Verification") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to deliver the **Autonomous Proactive Supervision & Self-Monitoring** milestone.
+Assess the feasibility of `I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-ISSUE.md` (`ID: PRIMA-STAGE-3`, `Type: CHANGE-REQUEST`): implementing Stage 3 ("Detector Portfolio, Automated Supervision & Webhook Verification") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to deliver the **Autonomous Proactive Supervision & Self-Monitoring** milestone.
 
 In scope for Stage 3:
 1. **Detector Portfolio Management (`S-03`, Use Case `E-1`):** Complete portfolio overview (`/detectors`, 15s polling) featuring 4-state Health Summary Bar (`Healthy`, `Failing`, `Silent`, `Paused`), multi-attribute filter strips (Admin Status, Health, Scope), instant search, virtualized detector table/cards, `+ Register Detector` CTA, and navigation sidebar indicator alert dot in `AppLayout.vue` when any detector is `Failing` or `Silent`.
@@ -36,11 +36,11 @@ Explicitly out of scope for Stage 3:
 - **Stage 5:** Pilot SIMRS detector suite across hospital modules (`BR-PRIMA-007`) and hospital on-premise production deployment.
 
 Referenced artifacts:
-- `ISSUE`: `docs/issues/IS003-PRIMA-STAGE-3-ISSUE.md`
+- `ISSUE`: `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-ISSUE.md`
 - `DOMAIN`: `docs/PRIMA-DOMAIN.md` (Business Rules `BR-PRIMA-003`, `BR-PRIMA-005`, `BR-PRIMA-010`, and Section 8 State Machines)
 - `FEATURE` (pre-existing specifications): `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (Stage 3), `docs/PRIMA-USE-CASE-DISCOVERY.md` (Use Cases `D-2`, `E-1`–`E-7`, `F-1`–`F-2`, `G-1`–`G-2`), `docs/PRIMA-SCREEN-INVENTORY.md` (`S-03`–`S-06`), `docs/PRIMA-UI-UX-GUIDELINE.md`
 - Pre-existing Technical Architecture: `docs/PRIMA-ARCHITECTURE.md`
-- Baseline Stage 1 & 2 Artifacts: `docs/issues/IS001-PRIMA-STAGE-1-FEASIBILITY-ASSESSMENT.md`, `docs/issues/IS002-PRIMA-STAGE-2-FEASIBILITY-ASSESSMENT.md`
+- Baseline Stage 1 & 2 Artifacts: `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-FEASIBILITY.md`, `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-FEASIBILITY.md`
 
 ## Objective
 
@@ -218,3 +218,5 @@ Status: READY-FOR-PLANNING
 ```
 
 The feasibility assessment is fully resolved and complete. All architectural and business questions are closed; downstream architecture and planning can proceed without inventing decisions.
+
+

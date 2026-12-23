@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 1 — Platform Foundation & Core Telemetry Ingestion Test Package
-Code: PRIMA-STAGE-1
+Code: I0001-JD
 Artifact: TEST-PACKAGE
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -569,7 +569,7 @@ Section 8: Live Dashboard & Workbench UI (TC-04-01 to TC-04-06)
 
 # 9. Defect Recording Guide (For Human Testers)
 
-When executing this test package, record all results in a companion `IS001-PRIMA-STAGE-1-TEST-EXECUTION.md` artifact.
+When executing this test package, record all results in a companion `I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-TEST-EXECUTION.md` artifact.
 
 If an observable behavior deviates from the **Expected Result**:
 1. Mark the test case status as **`FAIL`**.
@@ -587,4 +587,6 @@ If an observable behavior deviates from the **Expected Result**:
 
 - **Next Stage:** Testing Assistance & Execution
 - **Owning Role:** Human Tester (assisted by `ica-tester`)
-- **Action:** Execute test cases in Section 4–8 sequentially and record execution results in `IS001-PRIMA-STAGE-1-TEST-EXECUTION.md`.
+- **Action:** Execute test cases in Section 4–8 sequentially and record execution results in `I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-TEST-EXECUTION.md`.
+
+

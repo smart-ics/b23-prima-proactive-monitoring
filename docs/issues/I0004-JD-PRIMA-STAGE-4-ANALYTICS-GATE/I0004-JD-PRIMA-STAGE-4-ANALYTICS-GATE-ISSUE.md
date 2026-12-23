@@ -2,7 +2,7 @@
 
 ## Metadata
 
-ID: PRIMA-STAGE-4
+ID: I0004-JD
 Type: CHANGE-REQUEST
 Status: OPEN
 Title: Implement PrIMA Stage 4 — Historical Reliability Analytics, Reporting & v1.0 Quality Gate
@@ -46,7 +46,7 @@ From a business and operational perspective, completing Stage 4 delivers the "Fe
 - `docs/PRIMA-SCREEN-INVENTORY.md` — Screen `S-07` (History & Reports)
 - `docs/PRIMA-UI-UX-GUIDELINE.md` — Section 5 (`S-07` component hierarchy), Section 10 (AI Agent Implementation Checklist & Anti-Patterns Do Not Do)
 - `docs/PRIMA-ARCHITECTURE.md` — History query patterns, CQRS read model for KPIs, and indexing strategy
-- `docs/issues/IS001-PRIMA-STAGE-1-ISSUE.md`, `IS002-PRIMA-STAGE-2-ISSUE.md`, `IS003-PRIMA-STAGE-3-ISSUE.md` — Completed Stage 1, 2, and 3 baseline issue artifacts
+- `docs/issues/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION/I0001-JD-PRIMA-STAGE-1-PLATFORM-FOUNDATION-ISSUE.md`, `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ISSUE.md`, `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-ISSUE.md` — Completed Stage 1, 2, and 3 baseline issue artifacts
 
 ## Notes
 

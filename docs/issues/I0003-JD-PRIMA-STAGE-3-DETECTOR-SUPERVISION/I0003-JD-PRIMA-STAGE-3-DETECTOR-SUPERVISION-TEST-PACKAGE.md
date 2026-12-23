@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 3 — Detector Portfolio, Automated Supervision & Webhook Verification Test Package
-Code: PRIMA-STAGE-3
+Code: I0003-JD
 Artifact: TEST-PACKAGE
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -911,3 +911,5 @@ Upon successful execution and validation of this test package:
 1. **Human Tester:** Executes the test suites defined in this package, recording results, timestamps, and evidence via `TEST-EXECUTION` assisted by `ica-tester` (`ics-testing-assistance`).
 2. **Tester (`ica-tester`):** Grants `TEST PASSED` gate once all test cases achieve `PASS` (or all defects are resolved through formal bug issues).
 3. **SDLC Transition:** Following `TEST PASSED`, the feature transitions to **Stage 4** of the PrIMA Development Roadmap (`docs/PRIMA-DEVELOPMENT-ROADMAP.md`): *Retrospective Reporting & Period-Close Analytics* under the governance of the **Architect** (`ica-architect`).
+
+

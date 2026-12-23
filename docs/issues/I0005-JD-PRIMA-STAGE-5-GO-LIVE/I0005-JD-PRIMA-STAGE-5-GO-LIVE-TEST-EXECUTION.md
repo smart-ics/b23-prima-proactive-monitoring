@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 5 — Detector Handshake Protocol, Pilot SIMRS Detector Suite & Hospital Production Rollout Test Execution
-Code: PRIMA-STAGE-5
+Code: I0005-JD
 Feature: PrIMA Stage 5
 ImplementationPlanStatus: COMPLETED
 Tester: Hospital EDP Officers & QA Engineering Team
@@ -14,8 +14,8 @@ Status: READY-FOR-EXECUTION
 | Verification Check | Required State | Actual State | Verified |
 |---|---|---|:---:|
 | IMPLEMENTATION-PLAN Status | `COMPLETED` | `COMPLETED` (17/17 slices `GO`) | [x] |
-| FEATURE & ARCHITECTURE Approved | Approved | `IS005-PRIMA-STAGE-5-ARCHITECTURE.md` | [x] |
-| TEST-PACKAGE Available | Generated | `IS005-PRIMA-STAGE-5-TEST-PACKAGE.md` | [x] |
+| FEATURE & ARCHITECTURE Approved | Approved | `I0005-JD-PRIMA-STAGE-5-GO-LIVE-ARCHITECTURE.md` | [x] |
+| TEST-PACKAGE Available | Generated | `I0005-JD-PRIMA-STAGE-5-GO-LIVE-TEST-PACKAGE.md` | [x] |
 | Staging Environment Ready | DbUp 005 + Web API + Vue Client + Sandbox | Deployed & Healthy | [x] |
 
 ---
@@ -114,7 +114,7 @@ Status: READY-FOR-EXECUTION
 # 5. UAT Sign-Off & Recommendation
 
 ### Tester Statement
-*The undersigned testing team confirms that all automated and manual verification procedures defined in `IS005-PRIMA-STAGE-5-TEST-PACKAGE.md` have been executed according to the protocol.*
+*The undersigned testing team confirms that all automated and manual verification procedures defined in `I0005-JD-PRIMA-STAGE-5-GO-LIVE-TEST-PACKAGE.md` have been executed according to the protocol.*
 
 - **Overall Recommendation:** `[ ] RECOMMEND GO-LIVE  [ ] BLOCK GO-LIVE (DEFECTS PENDING)`
 - **Gate Recommendation:** `[ ] GRANT TEST PASSED  [ ] REMEDIATION REQUIRED`
@@ -125,3 +125,5 @@ Status: READY-FOR-EXECUTION
 | **Head of IT** | ____________________ | Direktur / Kabid TI | ____________________ | ____________ |
 | **QA Lead** | ____________________ | Quality Assurance Lead | ____________________ | ____________ |
 | **Finance Sponsor** | ____________________ | Kabag Keuangan & Akuntansi | ____________________ | ____________ |
+
+

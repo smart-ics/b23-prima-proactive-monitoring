@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 2 — Issue Triage, Investigation & Verification-Gated Resolution Target Architecture
-Code: PRIMA-STAGE-2
+Code: I0002-JD
 Artifact: ARCHITECTURE
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -8,11 +8,11 @@ LastUpdated: 2026-11-21
 
 # 1. Overview
 
-This architecture artifact defines the target technical realization for **PrIMA Stage 2: Issue Triage, Investigation & Verification-Gated Resolution** (`Code: PRIMA-STAGE-2`, `Type: CHANGE-REQUEST`), delivering the **Complete End-to-End Manual Issue Resolution Loop** milestone defined in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` and `docs/issues/IS002-PRIMA-STAGE-2-ISSUE.md`.
+This architecture artifact defines the target technical realization for **PrIMA Stage 2: Issue Triage, Investigation & Verification-Gated Resolution** (`Code: I0002-JD`, `Type: CHANGE-REQUEST`), delivering the **Complete End-to-End Manual Issue Resolution Loop** milestone defined in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` and `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-ISSUE.md`.
 
 Stage 2 builds directly upon the operational Stage 1 platform foundation (Minimal API host, JWT authentication, core telemetry ingestion with deduplication/reopening, and the active issue dashboard). It realizes the full operational workspace on the frontend (`S-02` Issue Detail Workbench and workflow modals `M-01`, `M-02`, `M-03`), backed by vertical slice command/query endpoints in `PrIMA.Api`, strict domain invariant enforcement in the `Issue` aggregate, and an immutable activity audit log (`dbo.IssueActivityLogs`).
 
-This architecture realizes the complete set of approved decisions recorded in `docs/issues/IS002-PRIMA-STAGE-2-FEASIBILITY-ASSESSMENT.md`, harmonizes with the base architecture principles in `docs/PRIMA-ARCHITECTURE.md`, and adheres strictly to `docs/PRIMA-UI-UX-GUIDELINE.md` and `docs/PRIMA-SCREEN-INVENTORY.md`.
+This architecture realizes the complete set of approved decisions recorded in `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-FEASIBILITY.md`, harmonizes with the base architecture principles in `docs/PRIMA-ARCHITECTURE.md`, and adheres strictly to `docs/PRIMA-UI-UX-GUIDELINE.md` and `docs/PRIMA-SCREEN-INVENTORY.md`.
 
 ---
 
@@ -44,7 +44,7 @@ The business knowledge, operational flow, and domain orchestration realized by t
 ## Analysis Input
 
 This architecture strictly consumes and realizes the approved decisions from:
-- `docs/issues/IS002-PRIMA-STAGE-2-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`):
+- `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`):
   - `GAP-001`: Complete lifecycle command endpoints in `Features/Issues/` and domain invariant enforcement in `Issue.cs`.
   - `GAP-002`: DbUp migration `003_IssueActivityLogs.sql` creating `dbo.IssueActivityLogs` and transactional audit persistence.
   - `GAP-003`: Frontend `src/features/issues/` feature slice with 10 view components, 3 modals, and TanStack Query composables.
@@ -732,3 +732,5 @@ The implementation of Stage 2 is architecturally complete when:
    - Modals `M-01`, `M-02`, and `M-03` function with client-side VeeValidate + Zod validation.
    - 10-second background polling refreshes data silently without wiping form drafts, closing modals, or collapsing expanded occurrences.
 6. **Dashboard S-01 Linkage:** Tapping an issue row on `S-01` navigates to `/issues/:id`; header back button navigates back to `/`.
+
+

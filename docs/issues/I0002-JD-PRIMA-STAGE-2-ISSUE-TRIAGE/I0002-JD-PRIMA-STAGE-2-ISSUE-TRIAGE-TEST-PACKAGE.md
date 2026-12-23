@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 2 — Issue Triage, Investigation & Verification-Gated Resolution Test Package
-Code: PRIMA-STAGE-2
+Code: I0002-JD
 Artifact: TEST-PACKAGE
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -817,7 +817,7 @@ Section 12: Complete End-to-End Manual Resolution Smoke Test (TC-08-01)
 
 # 13. Defect Recording Guide (For Human Testers)
 
-When executing this test package, record all execution observations, verdicts, and evidence in a companion `IS002-PRIMA-STAGE-2-TEST-EXECUTION.md` artifact.
+When executing this test package, record all execution observations, verdicts, and evidence in a companion `I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-TEST-EXECUTION.md` artifact (inside this issue's folder, per AGENTS.md §1).
 
 If an observable behavior deviates from the **Expected Result**:
 1. Mark the test case verdict as **`FAIL`**.
@@ -838,4 +838,6 @@ If an observable behavior deviates from the **Expected Result**:
 
 - **Next Stage:** Testing Assistance & Execution
 - **Owning Role:** Human Tester (assisted by `ica-tester`)
-- **Action:** Execute the test cases in Section 4–12 sequentially against the running application and record verdicts and evidence in `docs/issues/IS002-PRIMA-STAGE-2-TEST-EXECUTION.md`.
+- **Action:** Execute the test cases in Section 4–12 sequentially against the running application and record verdicts and evidence in `docs/issues/I0002-JD-PRIMA-STAGE-2-ISSUE-TRIAGE-TEST-EXECUTION.md`.
+
+

@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 3 — Detector Portfolio, Automated Supervision & Webhook Verification Target Architecture
-Code: PRIMA-STAGE-3
+Code: I0003-JD
 Artifact: ARCHITECTURE
 Version: 1.0
 LastUpdated: 2026-11-21
@@ -8,11 +8,11 @@ LastUpdated: 2026-11-21
 
 # 1. Overview
 
-This architecture artifact defines the target technical realization for **PrIMA Stage 3: Detector Portfolio, Automated Supervision & Webhook Verification** (`Code: PRIMA-STAGE-3`, `Type: CHANGE-REQUEST`), delivering the **Autonomous Proactive Supervision & Self-Monitoring** milestone specified in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` and `docs/issues/IS003-PRIMA-STAGE-3-ISSUE.md`.
+This architecture artifact defines the target technical realization for **PrIMA Stage 3: Detector Portfolio, Automated Supervision & Webhook Verification** (`Code: I0003-JD`, `Type: CHANGE-REQUEST`), delivering the **Autonomous Proactive Supervision & Self-Monitoring** milestone specified in `docs/PRIMA-DEVELOPMENT-ROADMAP.md` and `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-ISSUE.md`.
 
 Stage 3 transforms PrIMA from a responsive triage workbench into an autonomous, self-supervising platform that monitors the health of its own monitoring probes. It introduces the autonomous background supervision engine (`MonitoringSupervisorWorker`), enables bi-directional external probe orchestration via webhooks (`DetectorWebhookClient`), expands telemetry ingestion to handle execution failures and recovery, and delivers the complete operational portfolio management interface (`S-03` Detector List, `S-04` Detector Detail, `S-05` Detector Form, `S-06` Inspection Run Log), alongside contextual upgrades to `S-01` Issue Dashboard, `S-02` Issue Detail Workbench, and `AppLayout.vue`.
 
-This architecture realizes the complete set of approved decisions recorded in `docs/issues/IS003-PRIMA-STAGE-3-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`), adheres to the architectural foundations established in `docs/PRIMA-ARCHITECTURE.md`, and complies strictly with `docs/PRIMA-UI-UX-GUIDELINE.md` and `docs/PRIMA-SCREEN-INVENTORY.md`.
+This architecture realizes the complete set of approved decisions recorded in `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`), adheres to the architectural foundations established in `docs/PRIMA-ARCHITECTURE.md`, and complies strictly with `docs/PRIMA-UI-UX-GUIDELINE.md` and `docs/PRIMA-SCREEN-INVENTORY.md`.
 
 ---
 
@@ -47,7 +47,7 @@ The business knowledge, operational workflows, and domain orchestration realized
 
 ## Analysis Input
 
-This architecture strictly consumes and realizes the approved decisions from `docs/issues/IS003-PRIMA-STAGE-3-FEASIBILITY-ASSESSMENT.md` (`Status: READY-FOR-PLANNING`):
+This architecture strictly consumes and realizes the approved decisions from `docs/issues/I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-FEASIBILITY.md` (`Status: READY-FOR-PLANNING`):
 - `GAP-001` & `DEC-003`, `DEC-005`, `DEC-006`, `DEC-007`: `MonitoringSupervisorWorker` background service for silence detection (`BR-PRIMA-010`), infrastructure issue synthesis (`BR-PRIMA-005`), and dynamic severity escalation (`BR-PRIMA-003`).
 - `GAP-002` & `DEC-004`: `IngestTelemetryHandler` processing `outcome == "ExecutionFailed"` and handling detector health recovery while preserving EDP issue accountability.
 - `GAP-003` & `DEC-001`, `DEC-002`: `DetectorWebhookClient` with strict 15s timeout for on-demand manual runs (`E-7`) and automated verification re-runs (`D-2`).
@@ -108,7 +108,7 @@ This architecture strictly consumes and realizes the approved decisions from `do
 
 ## 4.1 Realization of Approved Feasibility Decisions
 
-The 10 gap-closure decisions approved in `IS003-PRIMA-STAGE-3-FEASIBILITY-ASSESSMENT.md` are realized as follows:
+The 10 gap-closure decisions approved in `I0003-JD-PRIMA-STAGE-3-DETECTOR-SUPERVISION-FEASIBILITY.md` are realized as follows:
 
 | Decision ID | Target GAP / OQ | Target Technical Architecture Realization |
 |---|---|---|
@@ -923,3 +923,5 @@ The implementation of Stage 3 is architecturally complete when:
    - `AppLayout.vue` enables the `Detectors` sidebar route (`/detectors`) with an amber/rose alert dot when `(FailingCount + SilentCount) > 0`.
    - `S-01 Issue Dashboard` renders top Alert Strip (`⚠ N issues escalated · M issues reopened`), `↑ Escalated` badges, and dedicated `escalatedOnly` query filter.
    - `S-02 Issue Detail Workbench` turns the header detector badge into an active router link to `S-04`.
+
+

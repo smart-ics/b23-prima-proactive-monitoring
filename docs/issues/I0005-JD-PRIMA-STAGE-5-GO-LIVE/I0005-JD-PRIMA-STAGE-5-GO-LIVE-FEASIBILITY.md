@@ -1,6 +1,6 @@
 ---
 Title: PrIMA Stage 5 — Detector Handshake Protocol, Pilot SIMRS Detector Suite & Hospital Production Rollout
-Code: PRIMA-STAGE-5
+Code: I0005-JD
 Artifact: FEASIBILITY-ASSESSMENT
 Version: 1.0
 LastUpdated: 2026-11-22
@@ -9,7 +9,7 @@ Status: READY-FOR-PLANNING
 
 # 1. Request Summary
 
-Assess the feasibility of `IS005-PRIMA-STAGE-5-ISSUE.md` (`ID: PRIMA-STAGE-5`, `Type: CHANGE-REQUEST`): implementing Stage 5 ("Detector Handshake Protocol, Pilot SIMRS Detector Suite & Hospital Production Rollout") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to achieve the **Hospital On-Premise Production Go-Live & Automated Detector Enrollment** milestone.
+Assess the feasibility of `I0005-JD-PRIMA-STAGE-5-GO-LIVE-ISSUE.md` (`ID: PRIMA-STAGE-5`, `Type: CHANGE-REQUEST`): implementing Stage 5 ("Detector Handshake Protocol, Pilot SIMRS Detector Suite & Hospital Production Rollout") of `docs/PRIMA-DEVELOPMENT-ROADMAP.md` to achieve the **Hospital On-Premise Production Go-Live & Automated Detector Enrollment** milestone.
 
 In scope for Stage 5:
 1. **Zero-Drift Detector Enrollment & Handshake Protocol:**
@@ -35,7 +35,7 @@ In scope for Stage 5:
    - `docs/operations/PRIMA-UAT-AND-HYPERCARE-PLAYBOOK.md`: End-to-end staging UAT scenario checklist (`A-1` through `H-2` + Handshake Enrollment) and 2-week production hypercare tuning guide.
 
 Referenced artifacts:
-- `ISSUE`: `docs/issues/IS005-PRIMA-STAGE-5-ISSUE.md`
+- `ISSUE`: `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-ISSUE.md`
 - `ROADMAP`: `docs/PRIMA-DEVELOPMENT-ROADMAP.md` (Stage 5, lines 215–264; Guardrail #4 & #6, lines 326–332)
 - `PRODUCT DEFINITION`: `docs/PrIMA - Product Definition.md` (§3 Scope of Monitoring, §7.7 Operational Safety, §9 Deployment Concept, §10 Success Criteria)
 - `DOMAIN`: `docs/PRIMA-DOMAIN.md` (`BR-PRIMA-001` through `BR-PRIMA-010`, specifically `BR-PRIMA-005`, `BR-PRIMA-007`, `BR-PRIMA-008`, `BR-PRIMA-010`)
@@ -185,7 +185,7 @@ The key architectural and business alternatives evaluated during stakeholder gri
 
 ## Rationale
 
-Stage 5 introduces significant new technical components, persistence structures, authentication mechanics, and integration boundaries that require formal target-state definition in `docs/issues/IS005-PRIMA-STAGE-5-ARCHITECTURE.md` (and `docs/PRIMA-ARCHITECTURE.md`):
+Stage 5 introduces significant new technical components, persistence structures, authentication mechanics, and integration boundaries that require formal target-state definition in `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-ARCHITECTURE.md` (and `docs/PRIMA-ARCHITECTURE.md`):
 1. **Database Schema Evolution (`005_Stage5HandshakeAndSimrsSandbox.sql`):** New `dbo.DetectorEnrollmentTokens` table, new columns on `dbo.Detectors` (`ApiKeyHash`, `Version`, `LastActualIntervalSeconds`, `CadenceDriftWarning`), and the `simrs` schema containing 6 sandbox tables for end-to-end detector probing.
 2. **New Backend Enrollment & Handshake Vertical Slices (`Features/Detectors/Enrollment/*`):** Token generation, listing, revocation, and zero-drift handshake manifest registration/upgrade endpoints, plus dual-mode per-detector `ApiKeyHash` authentication in `ApiKeyEndpointFilter`.
 3. **Ingestion Pipeline & Background Worker Enhancements:** Scheduled cadence drift evaluation (`±50%`) in `IngestTelemetryHandler`, deep SQL Server health check on `GET /api/health`, and automated 90-day batch retention pruning of `Passed` `InspectionRuns` in `MonitoringSupervisorWorker`.
@@ -218,7 +218,7 @@ All architectural, security, domain, database, UX, and hospital rollout question
 
 Referenced artifacts:
 
-- `ISSUE`: `docs/issues/IS005-PRIMA-STAGE-5-ISSUE.md`
+- `ISSUE`: `docs/issues/I0005-JD-PRIMA-STAGE-5-GO-LIVE-ISSUE.md`
 - `DOMAIN`: `docs/PRIMA-DOMAIN.md`
 - `PRODUCT DEFINITION`: `docs/PrIMA - Product Definition.md`
 - `ROADMAP`: `docs/PRIMA-DEVELOPMENT-ROADMAP.md`
@@ -226,7 +226,7 @@ Referenced artifacts:
 - `SCREENS`: `docs/PRIMA-SCREEN-INVENTORY.md`
 - `UI-UX GUIDELINE`: `docs/PRIMA-UI-UX-GUIDELINE.md`
 - `ARCHITECTURE`: `docs/PRIMA-ARCHITECTURE.md`
-- Prior Stage Baselines: `docs/issues/IS001-*` through `docs/issues/IS004-*`
+- Prior Stage Baselines: `docs/issues/I0001-JD-*` through `docs/issues/I0004-JD-*`
 
 Referenced codebase locations:
 
@@ -244,3 +244,5 @@ Referenced codebase locations:
 - `src/frontend/src/features/detectors/views/DetectorListView.vue`
 - `src/frontend/src/features/detectors/views/DetectorFormView.vue`
 - `src/frontend/src/features/detectors/schemas/detectorForm.schema.ts`
+
+
